@@ -71,11 +71,15 @@ button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .night .cycle-fill { background: #8f9cff; }
 .cycle-label { font-size: 13.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; max-width: 1240px; margin: 0 auto 12px; }
-.chip { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-variant-numeric: tabular-nums; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 8px; }
-.chip span { font-size: 12.5px; color: var(--muted); }
-.chip b { font-size: 18px; font-weight: 600; grid-row: 2; }
-.chip small { color: var(--muted); font-size: 12.5px; grid-row: 2; text-align: right; }
+.inv { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.inv th, .inv td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
+.inv tr:last-child th, .inv tr:last-child td { border-bottom: 0; }
+.inv th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13.5px; }
+.inv .num { text-align: right; font-weight: 700; font-size: 15.5px; }
+.inv .rate { text-align: right; color: var(--muted); font-size: 13px; width: 38%; }
+.inv .rate.neg { color: var(--bad); }
+.steward { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.steward .seg button { padding: 2px 9px; font-size: 12.5px; }
 .wide-btn { display: block; width: 100%; margin-top: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--starlight); background: none; color: var(--starlight); font-weight: 600; }
 .wide-btn:disabled { opacity: 0.45; cursor: default; }
 .market { margin-top: 8px; border: 1px solid var(--coin); border-radius: 12px; padding: 10px 12px; background: rgba(242, 193, 78, 0.07); }

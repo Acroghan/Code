@@ -5,8 +5,7 @@
   'use strict';
 
   const SAVE_KEY = 'highglass-save-v1';
-  const PHASE = 60;                 // seconds of day, then seconds of night
-  const MILESTONES = [10, 25, 50];  // owning this many doubles that building's output
+  const MILESTONES = [10, 25, 50, 100, 200];  // owning this many doubles that building's output
   const COMET_COST = 50;            // Starlight spent at dusk to draw a comet
   // What the patrons of one comet will buy. Each good has its own order, and every
   // Telescope makes the comet brighter and the crowd bigger.
@@ -19,8 +18,21 @@
   const HOLD_SECONDS = 30;
   const GREAT_COST = { blocks: 600, lenses: 250, coin: 1500 };
   const GREAT_REVEAL = 1000;        // Coin ever earned before the foundation shows
-  const PEAK_REWARD = 3;            // Constellations per finished peak
-  const OFFLINE_CAP = 2 * 60 * 60;
+  const STAR_BONUS = 0.02;          // output per Constellation ever charted, kept on every peak
+  const OFFLINE_CAP = 12 * 60 * 60;
+
+  // A mountain sets how long a climb takes. `phase` is seconds of day, then of night. `scale`
+  // multiplies the Great Telescope and every Work paid in Coin. `mods` multiply building output.
+  const MOUNTAINS = [
+    { id: 'knoll', name: 'Outcrop', time: 'about 40 minutes', phase: 60, scale: 0.35, reward: 2, mods: {}, text: 'A quick scramble with short days and a small telescope.' },
+    { id: 'hill', name: 'Foothill', time: 'about 1 hour', phase: 75, scale: 1, reward: 3, mods: {}, text: 'A gentle summit.' },
+    { id: 'ridge', name: 'Long Ridge', time: 'about 2 hours', phase: 100, scale: 4, reward: 8, mods: {}, text: 'Longer days and nights, and a far bigger telescope to raise.' },
+    { id: 'high', name: 'High Peak', time: '4 to 5 hours', phase: 150, scale: 12, reward: 20, mods: { trap: 1.5, miner: 0.75 }, text: 'Bitter cold: Frost Traps catch 50% more, Miners dig 25% slower.' },
+    { id: 'crown', name: 'Cloud Crown', time: 'about 8 hours', phase: 200, scale: 22, reward: 36, mods: { scope: 0.5, mason: 1.25 }, text: 'Broken cloud: Telescopes gather half the Starlight. Good stone: Masons work 25% faster.' },
+    { id: 'roof', name: 'The Roof', time: '12 to 16 hours', phase: 240, scale: 40, reward: 60, mods: { miner: 0.75, mason: 0.75, scope: 2 }, text: 'Thin air: Miners and Masons work 25% slower. Clear sky: Telescopes gather twice the Starlight.' },
+  ];
+  const M = Object.fromEntries(MOUNTAINS.map((m) => [m.id, m]));
+  const mtn = (s) => M[s.mt] || M.hill;
 
   const RES = {
     stone: { name: 'Stone', ico: '◆' },
@@ -48,10 +60,14 @@
     { id: 'bell', rule: true, name: 'Twilight Bell', text: `Quarry within ${BELL_WINDOW} seconds of dawn or dusk to ring the bell: ${BELL_SECONDS} seconds of Miner output at once.`, cost: { frost: 60, blocks: 15 }, req: (s) => s.b.mason >= 1 },
     { id: 'nets', name: 'Wide Nets', text: 'Frost Traps catch twice as much.', cost: { frost: 80, blocks: 20 }, req: (s) => s.b.trap >= 5 && s.b.mason >= 1 },
     { id: 'shade', rule: true, name: 'Shade Cloths', text: 'Frost Traps keep collecting through the day at half rate.', cost: { lenses: 40 }, req: (s) => s.total.lenses >= 1 },
+    { id: 'steward', flat: true, name: 'Steward', text: 'Sells to patrons for you, and never sells what the Great Telescope still needs.', cost: { coin: 120 }, req: (s) => s.comets >= 2 },
     { id: 'nightshift', rule: true, name: 'Night Shift', text: 'At night each Miner also tends the Traps: +2% Frost per Miner.', cost: { coin: 150 }, req: (s) => s.comets >= 1 },
     { id: 'coolant', rule: true, name: 'Coolant Loop', text: 'Cold runoff from each running Grinder keeps one Frost Trap at full rate through the day.', cost: { coin: 200 }, req: (s) => s.comets >= 1 },
     { id: 'wedging', rule: true, name: 'Frost Wedging', text: 'Masons split Stone along the frost. They make 1% more Blocks from the same Stone for every 50 Frost you hold, up to double.', cost: { coin: 300 }, req: (s) => s.comets >= 1 },
     { id: 'icetrade', rule: true, name: 'Ice Trade', text: `Patrons also order ${FROST_DEMAND} Frost per comet.`, cost: { coin: 450 }, req: (s) => s.comets >= 1 },
+    { id: 'rope', name: 'Rope Teams', text: 'Each Mason makes Miners 2% faster.', cost: { coin: 250 }, req: (s) => s.comets >= 3 },
+    { id: 'forge', name: 'Cold Forge', text: 'Each Frost Trap makes Grinders 1% faster.', cost: { coin: 400 }, req: (s) => s.comets >= 4 },
+    { id: 'guild', name: 'Guild Charter', text: 'Patrons pay 50% more for everything.', cost: { coin: 900 }, req: (s) => s.comets >= 6 },
     { id: 'orrery', rule: true, name: 'Orrery', text: `Spend ${HOLD_COST} Starlight to hold the day or the night for ${HOLD_SECONDS} more seconds.`, cost: { coin: 700, lenses: 100 }, req: (s) => s.comets >= 1 },
   ];
   const W = Object.fromEntries(WORKS.map((w) => [w.id, w]));
@@ -59,21 +75,27 @@
   const PERKS = [
     { id: 'oldhands', name: 'Old Hands', text: 'Every peak starts with Twilight Bell and Shade Cloths already built.', cost: 1 },
     { id: 'longtail', name: 'Long Tail', text: 'Patrons stay through the next day and buy a second time.', cost: 2 },
+    { id: 'ledger', name: "Steward's Ledger", text: 'Every peak starts with the Steward already hired.', cost: 2 },
     { id: 'midsummer', name: 'Midsummer', text: 'Every fourth day triples Stone, and a comet drawn that night brings twice the patrons.', cost: 3 },
+    { id: 'basecamp', name: 'Base Camp', text: 'Every peak starts with 5 Miners and 3 Frost Traps.', cost: 4 },
+    { id: 'secondbell', name: 'Second Bell', text: 'The Twilight Bell grants twice as much Stone.', cost: 5 },
+    { id: 'deepsky', name: 'Deep Sky', text: 'Every comet brings half again as many patrons.', cost: 6 },
   ];
   const P = Object.fromEntries(PERKS.map((p) => [p.id, p]));
 
-  function fresh() {
+  function fresh(mt) {
+    const phase = (M[mt] || M.hill).phase;
     const zero = () => ({ stone: 0, frost: 0, blocks: 0, lenses: 0, starlight: 0, coin: 0 });
     return {
       res: zero(), total: zero(),
       b: { miner: 0, trap: 0, mason: 0, grinder: 0, scope: 0 },
       on: { mason: true, grinder: true },
       w: {}, seenB: {}, seenW: {}, seenGreat: false, great: false,
-      phase: 'day', left: PHASE, len: PHASE, day: 1, trans: 0, bellAt: -1,
+      mt: M[mt] ? mt : 'hill', auto: { blocks: true, lenses: true, frost: true },
+      phase: 'day', left: phase, len: phase, day: 1, trans: 0, bellAt: -1,
       market: null, orders: { blocks: 0, lenses: 0, frost: 0 }, ordersFull: { blocks: 0, lenses: 0, frost: 0 }, comets: 0,
       effM: 1, effG: 1,
-      stars: 0, perks: {}, peak: 1,
+      stars: 0, starsEarned: 0, perks: {}, peak: 1,
       buyN: 1, savedAt: Date.now(),
     };
   }
@@ -94,17 +116,18 @@
   function calc(s) {
     const b = s.b, w = s.w, night = s.phase === 'night';
     const sun = isMidsummer(s) && !night ? 3 : 1;
-    const minerDay = 0.5 * milestoneMult(b.miner) * (w.picks ? 2 : 1);
-    const trapNight = 0.3 * milestoneMult(b.trap) * (w.nets ? 2 : 1);
+    const mods = mtn(s).mods, lift = 1 + STAR_BONUS * s.starsEarned;
+    const minerDay = 0.5 * milestoneMult(b.miner) * (w.picks ? 2 : 1) * (w.rope ? 1 + 0.02 * b.mason : 1) * (mods.miner || 1) * lift;
+    const trapNight = 0.3 * milestoneMult(b.trap) * (w.nets ? 2 : 1) * (mods.trap || 1) * lift;
     const trapNow = trapNight * (night && w.nightshift ? 1 + 0.02 * b.miner : 1);
     const running = s.on.grinder ? b.grinder : 0;
     // By day a trap is idle, unless shaded (half rate) or cooled by a grinder (full rate).
     const cooled = !night && w.coolant ? Math.min(b.trap, running) : 0;
     const trapShare = night ? b.trap : cooled + (b.trap - cooled) * (w.shade ? 0.5 : 0);
-    const masonPer = 0.05 * milestoneMult(b.mason);
+    const masonPer = 0.05 * milestoneMult(b.mason) * (mods.mason || 1) * lift;
     const masons = s.on.mason ? b.mason : 0;
-    const lensPer = 0.02 * milestoneMult(b.grinder);
-    const scopePer = 2 * milestoneMult(b.scope);
+    const lensPer = 0.02 * milestoneMult(b.grinder) * (w.forge ? 1 + 0.01 * b.trap : 1) * lift;
+    const scopePer = 2 * milestoneMult(b.scope) * (mods.scope || 1) * lift;
     return {
       night, sun, minerDay, trapNight, masonEach: masonPer, masonPer: masonPer * (1 + wedgeBonus(s)), lensPer, scopePer,
       stone: minerDay * b.miner * (night ? 0.5 : sun),
@@ -141,12 +164,15 @@
     s.res.frost -= needF * eff;
     gain(s, 'lenses', c.lenses * dt * eff);
     s.effG = eff;
+    if (s.market && s.w.steward) {
+      for (const good of ['lenses', 'blocks', 'frost']) if (s.auto[good]) sell(good, Infinity, s, true);
+    }
     s.left -= dt;
     if (s.left <= 0) flip(s);
   }
 
   function orderSize(s, twice) {
-    const size = (g) => (ORDER[g][0] + ORDER[g][1] * s.b.scope) * twice;
+    const size = (g) => Math.round((ORDER[g][0] + ORDER[g][1] * s.b.scope) * twice * (s.perks.deepsky ? 1.5 : 1));
     return { blocks: size('blocks'), lenses: size('lenses'), frost: s.w.icetrade ? FROST_DEMAND * twice : 0 };
   }
 
@@ -178,8 +204,8 @@
       }
     }
     if (!s.market) s.orders = { blocks: 0, lenses: 0, frost: 0 };
-    s.len = PHASE;
-    s.left += PHASE;
+    s.len = mtn(s).phase;
+    s.left += s.len;
   }
 
   function advance(s, seconds) {
@@ -199,6 +225,18 @@
     for (const [r, base] of Object.entries(B[id].cost)) out[r] = Math.ceil(base * k);
     return out;
   }
+  // Works paid in Coin, and the Great Telescope, cost more on bigger mountains.
+  function workCost(s, id) {
+    const out = { ...W[id].cost };
+    if (out.coin && !W[id].flat) out.coin = Math.ceil(out.coin * mtn(s).scale);
+    return out;
+  }
+  function greatCost(s) {
+    const out = {};
+    for (const [r, n] of Object.entries(GREAT_COST)) out[r] = Math.ceil(n * mtn(s).scale);
+    return out;
+  }
+  const price = (s, good) => PRICE[good] * (s.w.guild ? 1.5 : 1);
   const have = (s, r) => (r === 'stars' ? s.stars : s.res[r]);
   const canPay = (s, cost) => Object.entries(cost).every(([r, n]) => have(s, r) >= n);
   function pay(s, cost) {
@@ -217,19 +255,21 @@
     return true;
   }
   function buyWork(id) {
-    if (S.w[id] || !canPay(S, W[id].cost)) return false;
-    pay(S, W[id].cost);
+    if (S.w[id] || !canPay(S, workCost(S, id))) return false;
+    pay(S, workCost(S, id));
     S.w[id] = true;
     say(`Built ${W[id].name}.`);
     reveal(S);
     return true;
   }
   function buildGreat() {
-    if (S.great || !canPay(S, GREAT_COST)) return false;
-    pay(S, GREAT_COST);
+    if (S.great || !canPay(S, greatCost(S))) return false;
+    pay(S, greatCost(S));
     S.great = true;
-    S.stars += PEAK_REWARD;
-    say(`The Great Telescope opens its eye. You chart ${PEAK_REWARD} Constellations. Spend them, then climb higher when you are ready.`);
+    const won = mtn(S).reward;
+    S.stars += won;
+    S.starsEarned += won;
+    say(`The Great Telescope opens its eye. You chart ${won} Constellations. Spend them, then choose your next mountain.`);
     return true;
   }
   function buyPerk(id) {
@@ -239,18 +279,22 @@
     say(`${P[id].name} is charted. It holds on every peak from now on.`);
     return true;
   }
-  // Prestige: a new peak. Constellations and what they bought carry over.
-  function climb() {
-    if (!S.great) return false;
-    const next = fresh();
+  // Prestige: a new mountain. Constellations and what they bought carry over.
+  function climb(mt) {
+    if (!S.great || !M[mt]) return false;
+    const next = fresh(mt);
     next.stars = S.stars;
+    next.starsEarned = S.starsEarned;
     next.perks = S.perks;
     next.peak = S.peak + 1;
     next.buyN = S.buyN;
+    next.auto = S.auto;
     if (next.perks.oldhands) next.w.bell = next.w.shade = true;
+    if (next.perks.ledger) next.w.steward = true;
+    if (next.perks.basecamp) { next.b.miner = 5; next.b.trap = 3; next.seenB.miner = next.seenB.trap = true; }
     S = next;
     resetDrawing();
-    say(`Peak ${S.peak}. Thinner air, a wider sky, and everything you learned on the way up.`);
+    say(`${M[mt].name}, peak ${S.peak}. Everything you charted comes with you.`);
     save();
     return true;
   }
@@ -270,21 +314,23 @@
     floater('+' + fmt(c.tapValue), x, y, false);
     if (bellReady(S)) {
       S.bellAt = bellSlot(S);
-      const burst = c.minerDay * S.b.miner * c.sun * BELL_SECONDS;
+      const burst = c.minerDay * S.b.miner * c.sun * BELL_SECONDS * (S.perks.secondbell ? 2 : 1);
       gain(S, 'stone', burst);
       floater('Bell! +' + fmt(burst), x, y - 26, true);
     }
     reveal(S);
   }
 
-  function sell(good, n) {
-    if (!S.market) return 0;
-    n = Math.max(0, Math.min(n, S.orders[good], Math.floor(S.res[good])));
+  // `steward` sales hold back whatever the Great Telescope still needs.
+  function sell(good, n, s = S, steward = false) {
+    if (!s.market) return 0;
+    const keep = steward && s.seenGreat && !s.great ? greatCost(s)[good] || 0 : 0;
+    n = Math.max(0, Math.min(n, s.orders[good], Math.floor(s.res[good] - keep)));
     if (!n) return 0;
-    S.res[good] -= n;
-    S.orders[good] -= n;
-    gain(S, 'coin', n * PRICE[good]);
-    reveal(S);
+    s.res[good] -= n;
+    s.orders[good] -= n;
+    gain(s, 'coin', n * price(s, good));
+    if (s === S && !steward) reveal(s);
     return n;
   }
 
@@ -305,7 +351,7 @@
       }
     }
     for (const w of WORKS) if (!s.seenW[w.id] && !s.w[w.id] && w.req(s)) s.seenW[w.id] = true;
-    if (!s.seenGreat && s.total.coin >= GREAT_REVEAL) {
+    if (!s.seenGreat && s.total.coin >= GREAT_REVEAL * mtn(s).scale) {
       s.seenGreat = true;
       if (s === S) say('Surveyors stake out a foundation on the summit. The Great Telescope could stand here.');
     }
@@ -334,11 +380,12 @@
     return e;
   }
   const ui = {};
-  for (const id of ['scene', 'hint', 'cycleFill', 'cycleLabel', 'chips', 'hold', 'market', 'marketHead', 'marketRows', 'status', 'log',
-    'buildings', 'works', 'built', 'builtHead', 'perks', 'starsHead', 'peak', 'saveNote', 'skyNight', 'skyDusk', 'stars', 'sun', 'moon',
+  for (const id of ['scene', 'hint', 'cycleFill', 'cycleLabel', 'hold', 'market', 'marketHead', 'marketRows', 'status', 'log',
+    'inv', 'steward', 'stewardBtns', 'buildings', 'works', 'built', 'builtHead', 'perks', 'starsHead', 'peak', 'saveNote', 'skyNight', 'skyDusk', 'stars', 'sun', 'moon',
     'comet', 'dome', 'great', 'artBell', 'artTraps', 'artShade', 'artHut', 'artOrrery']) ui[id] = $(id);
   let bRefs = {}, wRefs = {}, chipRefs = {}, pRefs = {}, mRefs = {}, greatRef = null;
   let bSig = '', wSig = '', chipSig = '', pSig = '';
+  let mtRefs = {}, sRefs = {}, armedMt = null, armedAt = 0;
   function resetDrawing() {
     bSig = wSig = chipSig = pSig = '';
   }
@@ -419,15 +466,21 @@
       ui.buildings.appendChild(box);
       bRefs[b.id] = ref;
     }
-    if (S.seenGreat) {
-      let armed = 0;
-      greatRef = card('goal', 'The Great Telescope', '', GREAT_COST, () => {
-        if (!S.great) { buildGreat(); return; }
-        if (Date.now() - armed < 4000) { climb(); return; }
-        armed = Date.now();
-        greatRef.armedAt = armed;
-      });
-      greatRef.costRow = greatRef.btn.querySelector('.costs');
+    mtRefs = {};
+    if (S.great) {
+      ui.buildings.appendChild(el('h3', 'sub-head', 'The Great Telescope is finished. Choose your next mountain.'));
+      for (const m of MOUNTAINS) {
+        const c = card('goal can', m.name, '', { stars: m.reward }, () => {
+          if (armedMt === m.id && Date.now() - armedAt < 4000) { climb(m.id); return; }
+          armedMt = m.id;
+          armedAt = Date.now();
+        });
+        c.text = `Takes ${m.time}. ${m.text}${m.scale > 1 ? ` The Great Telescope and Coin Works cost ${m.scale} times as much as on the Foothill.` : ''} Charts:`;
+        ui.buildings.appendChild(c.box);
+        mtRefs[m.id] = c;
+      }
+    } else if (S.seenGreat) {
+      greatRef = card('goal', 'The Great Telescope', '', greatCost(S), () => buildGreat());
       ui.buildings.appendChild(greatRef.box);
     } else if (BUILDINGS.some((b) => !S.seenB[b.id]) || S.comets > 0) {
       ui.buildings.appendChild(el('div', 'card mystery', S.seenB.scope ? 'The summit is still bare. Coin might change that.' : 'There is room on the slope for more. Keep working.'));
@@ -446,7 +499,7 @@
         ui.built.appendChild(li);
         known++;
       } else if (S.seenW[w.id]) {
-        const c = card('work', w.name, w.text, w.cost, () => buyWork(w.id));
+        const c = card('work', w.name, w.text, workCost(S, w.id), () => buyWork(w.id));
         ui.works.appendChild(c.box);
         wRefs[w.id] = c;
         open++;
@@ -476,19 +529,31 @@
     }
   }
 
+  // The inventory: one row per resource, with what you hold and how fast it is changing.
   function buildChips() {
-    ui.chips.textContent = '';
+    ui.inv.textContent = '';
     chipRefs = {};
     for (const r of RES_ORDER) {
       if (r !== 'stone' && !(S.total[r] > 0)) continue;
-      const chip = el('div', 'chip');
-      const label = el('span');
+      const row = el('tr');
+      const label = el('th');
+      label.scope = 'row';
       label.append(el('i', 'ico ' + r, RES[r].ico), ' ' + RES[r].name);
-      const num = el('b', null, '0');
-      const rate = el('small');
-      chip.append(label, num, rate);
-      ui.chips.appendChild(chip);
+      const num = el('td', 'num', '0');
+      const rate = el('td', 'rate');
+      row.append(label, num, rate);
+      ui.inv.appendChild(row);
       chipRefs[r] = { num, rate };
+    }
+  }
+
+  function buildSteward() {
+    for (const good of ['blocks', 'lenses', 'frost']) {
+      const b = el('button');
+      b.type = 'button';
+      b.addEventListener('click', () => { S.auto[good] = !S.auto[good]; });
+      ui.stewardBtns.appendChild(b);
+      sRefs[good] = b;
     }
   }
 
@@ -589,9 +654,9 @@
 
   function draw() {
     const c = calc(S);
-    const sigB = BUILDINGS.map((b) => (S.seenB[b.id] ? 1 : 0)).join('') + (S.seenGreat ? 'g' : '') + (S.comets > 0 ? 'c' : '');
+    const sigB = BUILDINGS.map((b) => (S.seenB[b.id] ? 1 : 0)).join('') + (S.seenGreat ? 'g' : '') + (S.great ? 'G' : '') + (S.comets > 0 ? 'c' : '') + S.mt;
     if (sigB !== bSig) { bSig = sigB; buildBuildings(); }
-    const sigW = WORKS.map((w) => (S.w[w.id] ? 2 : S.seenW[w.id] ? 1 : 0)).join('');
+    const sigW = WORKS.map((w) => (S.w[w.id] ? 2 : S.seenW[w.id] ? 1 : 0)).join('') + S.mt;
     if (sigW !== wSig) { wSig = sigW; buildWorks(); }
     const sigP = (S.stars > 0 ? 's' : '') + PERKS.map((p) => (S.perks[p.id] ? 1 : 0)).join('');
     if (sigP !== pSig) { pSig = sigP; buildPerks(); }
@@ -599,7 +664,9 @@
     if (sigC !== chipSig) { chipSig = sigC; buildChips(); }
 
     drawSky();
-    ui.peak.textContent = (S.peak === 1 ? 'The first peak' : `Peak ${S.peak}`) + (S.stars > 0 ? ` · ${S.stars} Constellations to spend` : '');
+    ui.peak.textContent = `${mtn(S).name}, peak ${S.peak}`
+      + (S.starsEarned > 0 ? ` · +${Math.round(STAR_BONUS * S.starsEarned * 100)}% output from ${S.starsEarned} charted Constellations` : '')
+      + (S.stars > 0 ? ` · ${S.stars} to spend` : '');
 
     const rates = {
       stone: c.stone - c.masonStone * S.effM - c.grindStone * S.effG,
@@ -611,6 +678,7 @@
     for (const [r, ref] of Object.entries(chipRefs)) {
       ref.num.textContent = whole(S.res[r]);
       ref.rate.textContent = r === 'coin' ? 'from patrons' : signed(rates[r]) + '/s';
+      ref.rate.classList.toggle('neg', rates[r] < 0);
     }
 
     ui.hold.hidden = !S.w.orrery;
@@ -619,6 +687,15 @@
       ui.hold.disabled = S.res.starlight < HOLD_COST;
     }
 
+    ui.steward.hidden = !S.w.steward;
+    if (S.w.steward) {
+      for (const [good, b] of Object.entries(sRefs)) {
+        b.hidden = good === 'frost' && !S.w.icetrade;
+        b.textContent = RES[good].name;
+        b.classList.toggle('on', !!S.auto[good]);
+        b.setAttribute('aria-pressed', S.auto[good] ? 'true' : 'false');
+      }
+    }
     ui.market.hidden = !S.market;
     if (S.market) {
       ui.marketHead.textContent = `A comet is overhead. Patrons are buying until ${S.market === 'night' ? 'dawn' : 'dusk'}.`;
@@ -626,7 +703,7 @@
         ref.row.hidden = good === 'frost' && !S.w.icetrade;
         const left = S.orders[good];
         const can = Math.min(left, Math.floor(S.res[good]));
-        ref.what.textContent = left > 0 ? `${RES[good].name}: want ${left} more at ${PRICE[good]} Coin` : `${RES[good].name}: order filled`;
+        ref.what.textContent = left > 0 ? `${RES[good].name}: want ${left} more at ${fmt(price(S, good))} Coin` : `${RES[good].name}: order filled`;
         ref.btns[0].disabled = can < 1;
         ref.btns[1].disabled = can < 10;
         ref.btns[2].disabled = can < 1;
@@ -660,10 +737,10 @@
       if (ref.toggle) ref.toggle.textContent = S.on[b.id] ? `Working. Pause the ${b.name}s to save their inputs.` : `Paused. Start the ${b.name}s again.`;
     }
     for (const [id, ref] of Object.entries(wRefs)) {
-      const ok = canPay(S, W[id].cost);
+      const ok = canPay(S, workCost(S, id));
       ref.box.classList.toggle('can', ok);
       ref.box.classList.toggle('cant', !ok);
-      paintCost(ref.parts, W[id].cost);
+      paintCost(ref.parts, workCost(S, id));
     }
     for (const [id, ref] of Object.entries(pRefs)) {
       const ok = S.stars >= P[id].cost;
@@ -671,21 +748,19 @@
       ref.box.classList.toggle('cant', !ok);
       paintCost(ref.parts, { stars: P[id].cost });
     }
-    if (greatRef) {
-      const ok = S.great || canPay(S, GREAT_COST);
+    if (greatRef && !S.great) {
+      const ok = canPay(S, greatCost(S));
       greatRef.box.classList.toggle('can', ok);
       greatRef.box.classList.toggle('cant', !ok);
-      greatRef.costRow.hidden = S.great;
-      const armed = S.great && greatRef.armedAt && Date.now() - greatRef.armedAt < 4000;
-      greatRef.btn.classList.toggle('danger', !!armed);
-      if (!S.great) {
-        greatRef.nameEl.textContent = 'The Great Telescope';
-        greatRef.desc.textContent = `Finish it to chart ${PEAK_REWARD} Constellations, which buy rule changes that last on every peak.`;
-        paintCost(greatRef.parts, GREAT_COST);
-      } else {
-        greatRef.nameEl.textContent = armed ? 'Tap again to leave this peak behind' : 'Climb to a higher peak';
-        greatRef.desc.textContent = 'Start again on a new peak. Buildings, goods and Works stay behind. Constellations and what they bought come with you.';
-      }
+      greatRef.desc.textContent = `Finish it to chart ${mtn(S).reward} Constellations. Each one lifts all output by ${Math.round(STAR_BONUS * 100)}% on every peak, and they buy rule changes that last.`;
+      paintCost(greatRef.parts, greatCost(S));
+    }
+    for (const [id, ref] of Object.entries(mtRefs)) {
+      const armed = armedMt === id && Date.now() - armedAt < 4000;
+      ref.btn.classList.toggle('danger', armed);
+      ref.nameEl.textContent = armed ? `Tap again to leave for ${M[id].name}` : M[id].name;
+      ref.desc.textContent = ref.text;
+      ref.parts.stars.num.nodeValue = M[id].reward;
     }
   }
 
@@ -714,6 +789,8 @@
         else if (typeof d[k] === typeof s[k] || k === 'market') s[k] = d[k];
       }
       if (s.phase !== 'day' && s.phase !== 'night') s.phase = 'day';
+      if (!M[s.mt]) s.mt = 'hill';
+      if (d.starsEarned === undefined) s.starsEarned = s.stars + PERKS.reduce((n, p) => n + (s.perks[p.id] ? p.cost : 0), 0);
       S = s;
       const away = Math.max(0, (Date.now() - S.savedAt) / 1000);
       if (away > 30) {
@@ -769,6 +846,7 @@
 
   buildStars();
   buildMarket();
+  buildSteward();
   load();
   setBuyN(S.buyN === 10 ? 10 : 1);
   reveal(S);
@@ -792,6 +870,8 @@
     calc: () => calc(S), advance: (sec) => advance(S, sec), tap: () => tap(100, 100), bellReady: () => bellReady(S),
     buyBuilding, buyWork, buildGreat, buyPerk, climb, sell, hold,
     buildingCost: (id, n) => buildingCost(S, id, n || 1), canPay: (cost) => canPay(S, cost),
-    BUILDINGS, WORKS, PERKS, GREAT_COST,
+    BUILDINGS, WORKS, PERKS, MOUNTAINS,
+    greatCost: () => greatCost(S), workCost: (id) => workCost(S, id),
+    start: (mt) => { S = fresh(mt); resetDrawing(); },
   };
 })();
