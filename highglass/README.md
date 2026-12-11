@@ -24,6 +24,8 @@ Differences from the progression map, all open to change:
 - Ice Trade adds a Frost order of 60 per comet at 1 Coin each. The falling and recovering prices
   are not built.
 - Twilight Bell rings once per dawn or dusk.
+- Frost was piling up unused while Stone ran short, so Traps catch 0.3 a second, Night Shift adds
+  2% per Miner, and Frost Wedging gives 1% per 50 Frost held, up to double.
 - Two filler Works (Steel Picks, Wide Nets) and output doubling at 10, 25 and 50 of a building.
 - Constellation prices are 1, 2 and 3. The game saves and grants up to two hours of offline progress.
 

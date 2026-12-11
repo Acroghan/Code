@@ -48,9 +48,9 @@
     { id: 'bell', rule: true, name: 'Twilight Bell', text: `Quarry within ${BELL_WINDOW} seconds of dawn or dusk to ring the bell: ${BELL_SECONDS} seconds of Miner output at once.`, cost: { frost: 60, blocks: 15 }, req: (s) => s.b.mason >= 1 },
     { id: 'nets', name: 'Wide Nets', text: 'Frost Traps catch twice as much.', cost: { frost: 80, blocks: 20 }, req: (s) => s.b.trap >= 5 && s.b.mason >= 1 },
     { id: 'shade', rule: true, name: 'Shade Cloths', text: 'Frost Traps keep collecting through the day at half rate.', cost: { lenses: 40 }, req: (s) => s.total.lenses >= 1 },
-    { id: 'nightshift', rule: true, name: 'Night Shift', text: 'At night each Miner also tends the Traps: +4% Frost per Miner.', cost: { coin: 150 }, req: (s) => s.comets >= 1 },
+    { id: 'nightshift', rule: true, name: 'Night Shift', text: 'At night each Miner also tends the Traps: +2% Frost per Miner.', cost: { coin: 150 }, req: (s) => s.comets >= 1 },
     { id: 'coolant', rule: true, name: 'Coolant Loop', text: 'Cold runoff from each running Grinder keeps one Frost Trap at full rate through the day.', cost: { coin: 200 }, req: (s) => s.comets >= 1 },
-    { id: 'wedging', rule: true, name: 'Frost Wedging', text: 'Masons split Stone along the frost. They make 1% more Blocks from the same Stone for every 100 Frost you hold, up to 50%.', cost: { coin: 300 }, req: (s) => s.comets >= 1 },
+    { id: 'wedging', rule: true, name: 'Frost Wedging', text: 'Masons split Stone along the frost. They make 1% more Blocks from the same Stone for every 50 Frost you hold, up to double.', cost: { coin: 300 }, req: (s) => s.comets >= 1 },
     { id: 'icetrade', rule: true, name: 'Ice Trade', text: `Patrons also order ${FROST_DEMAND} Frost per comet.`, cost: { coin: 450 }, req: (s) => s.comets >= 1 },
     { id: 'orrery', rule: true, name: 'Orrery', text: `Spend ${HOLD_COST} Starlight to hold the day or the night for ${HOLD_SECONDS} more seconds.`, cost: { coin: 700, lenses: 100 }, req: (s) => s.comets >= 1 },
   ];
@@ -88,15 +88,15 @@
   }
   const nextMilestone = (n) => MILESTONES.find((t) => n < t) || null;
   const isMidsummer = (s) => !!s.perks.midsummer && s.day % 4 === 0;
-  const wedgeBonus = (s) => (s.w.wedging ? Math.min(0.5, 0.01 * Math.floor(s.res.frost / 100)) : 0);
+  const wedgeBonus = (s) => (s.w.wedging ? Math.min(1, 0.01 * Math.floor(s.res.frost / 50)) : 0);
 
   // Everything per second for the current phase, before converters run short of inputs.
   function calc(s) {
     const b = s.b, w = s.w, night = s.phase === 'night';
     const sun = isMidsummer(s) && !night ? 3 : 1;
     const minerDay = 0.5 * milestoneMult(b.miner) * (w.picks ? 2 : 1);
-    const trapNight = 0.4 * milestoneMult(b.trap) * (w.nets ? 2 : 1);
-    const trapNow = trapNight * (night && w.nightshift ? 1 + 0.04 * b.miner : 1);
+    const trapNight = 0.3 * milestoneMult(b.trap) * (w.nets ? 2 : 1);
+    const trapNow = trapNight * (night && w.nightshift ? 1 + 0.02 * b.miner : 1);
     const running = s.on.grinder ? b.grinder : 0;
     // By day a trap is idle, unless shaded (half rate) or cooled by a grinder (full rate).
     const cooled = !night && w.coolant ? Math.min(b.trap, running) : 0;
