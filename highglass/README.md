@@ -8,16 +8,21 @@ map. Open `index.html` in a browser; there is no build step.
   the tuning constants sit in the first lines of the file.
 - `style.css` holds the look. `index.html` is the page shell and the sky scene.
 
-The sky runs an 80 second cycle. Miners dig Stone (full rate by day, half at night), Frost Traps
+The sky runs a 120 second cycle. Miners dig Stone (full rate by day, half at night), Frost Traps
 collect only at night, Masons cut 4 Stone into a Block, Grinders turn 2 Stone and 3 Frost into a
 Lens, and Telescopes gather Starlight at night. 50 Starlight at dusk draws a comet, whose patrons
-buy up to 30 Blocks or Lenses for Coin. Seven Works each replace one of those rules. Finishing the
-Great Telescope earns Constellations, which buy rule changes that carry over to the next peak.
+place separate orders for Blocks and Lenses and pay Coin. Seven Works each replace one of those
+rules. Finishing the Great Telescope earns Constellations, which buy rule changes that carry over
+to the next peak.
 
 Differences from the progression map, all open to change:
 
-- Ice Trade adds a separate Frost order of 60 per comet at 1 Coin each. The falling and recovering
-  prices are not built, because with a fixed demand of 30 they made the Work a loss.
+- The cycle is 60 seconds of day and 60 of night instead of 40 and 40, after playtest feedback that
+  80 seconds felt rushed. The Orrery holds a phase for 30 seconds.
+- Patrons order Blocks and Lenses separately (30 Blocks and 10 Lenses, plus 10 and 5 for every
+  Telescope) instead of 30 goods in total, so cheap Blocks cannot fill the whole order.
+- Ice Trade adds a Frost order of 60 per comet at 1 Coin each. The falling and recovering prices
+  are not built.
 - Twilight Bell rings once per dawn or dusk.
 - Two filler Works (Steel Picks, Wide Nets) and output doubling at 10, 25 and 50 of a building.
 - Constellation prices are 1, 2 and 3. The game saves and grants up to two hours of offline progress.

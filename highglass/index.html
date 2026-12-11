@@ -15,6 +15,8 @@
   <p class="tag" id="peak">The first peak</p>
 </header>
 
+<div class="chips" id="chips" aria-label="Resources"></div>
+
 <main class="board">
   <section class="panel sky-panel" aria-label="The peak">
     <button class="scene" id="scene" type="button" aria-label="Quarry the slope for Stone">
@@ -36,8 +38,13 @@
         <path d="M200 78 L176 110 L190 104 L201 118 L212 102 L226 111 Z" fill="#f3f6fc"/>
         <path d="M310 128 L297 142 L308 138 L318 146 L324 140 Z" fill="#f3f6fc" opacity="0.85"/>
         <path d="M-10 240 L60 196 L150 214 L240 190 L330 212 L410 196 L410 240 Z" fill="#2a3250"/>
-        <g id="dome" opacity="0"><rect x="188" y="66" width="24" height="13" fill="#c9ced9"/><path d="M186 66a14 14 0 0 1 28 0z" fill="#e2b25a"/><rect x="198" y="52" width="4" height="14" fill="#8d6b25"/></g>
-        <g id="great" opacity="0"><rect x="176" y="58" width="48" height="22" fill="#d6dbe6"/><path d="M172 58a28 28 0 0 1 56 0z" fill="#e2b25a"/><rect x="196" y="30" width="8" height="28" fill="#8d6b25"/></g>
+        <g id="artHut" opacity="0"><path d="M112 186l10-9 10 9z" fill="#8d6b25"/><rect x="115" y="186" width="14" height="9" fill="#c9a66b"/><path d="M134 196l5-9M139 187l4 3" stroke="#d6dbe6" stroke-width="1.6" fill="none"/></g>
+        <g id="artBell" opacity="0"><rect x="64" y="128" width="12" height="24" fill="#c9ced9"/><path d="M61 128l9-10 9 10z" fill="#8d6b25"/><rect x="67" y="131" width="6" height="8" fill="#1a2140"/><circle cx="70" cy="136" r="2.4" fill="#e2b25a"/></g>
+        <g id="artTraps" opacity="0"><path d="M226 193h10l-2 6h-6zM244 190h10l-2 6h-6zM262 195h10l-2 6h-6z" fill="#9fe3f0"/></g>
+        <g id="artShade" opacity="0"><path d="M223 190l8-6 8 6zM241 187l8-6 8 6zM259 192l8-6 8 6z" fill="#e0bd8c"/></g>
+        <g id="dome" opacity="0"><rect x="189" y="68" width="22" height="12" fill="#d6dbe6"/><path d="M188 68a12 12 0 0 1 24 0z" fill="#e2b25a"/><rect x="-2" y="-17" width="4" height="17" rx="1" transform="translate(203 63) rotate(38)" fill="#6f531b"/><rect x="189" y="67" width="22" height="2" fill="#8d6b25"/></g>
+        <g id="great" opacity="0"><rect x="178" y="60" width="44" height="20" fill="#d6dbe6"/><path d="M175 60a25 25 0 0 1 50 0z" fill="#e2b25a"/><rect x="-4" y="-34" width="8" height="34" rx="2" transform="translate(205 52) rotate(38)" fill="#6f531b"/><rect x="176" y="59" width="48" height="3" fill="#8d6b25"/></g>
+        <g id="artOrrery" opacity="0" fill="none" stroke="#e2b25a" stroke-width="1.2"><ellipse cx="200" cy="44" rx="16" ry="5"/><ellipse cx="200" cy="44" rx="9" ry="12"/><circle cx="216" cy="44" r="1.8" fill="#e2b25a"/><circle cx="200" cy="32" r="1.5" fill="#fff" stroke="none"/></g>
       </svg>
       <span class="scene-hint" id="hint">Quarry the slope</span>
     </button>
@@ -45,7 +52,6 @@
       <div class="cycle-bar"><div class="cycle-fill" id="cycleFill"></div></div>
       <div class="cycle-label" id="cycleLabel">Day 1</div>
     </div>
-    <div class="chips" id="chips"></div>
     <button type="button" class="wide-btn" id="hold" hidden></button>
     <div class="market" id="market" hidden>
       <p class="market-head" id="marketHead"></p>

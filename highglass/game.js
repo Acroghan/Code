@@ -5,16 +5,18 @@
   'use strict';
 
   const SAVE_KEY = 'highglass-save-v1';
-  const PHASE = 40;                 // seconds of day, then seconds of night
+  const PHASE = 60;                 // seconds of day, then seconds of night
   const MILESTONES = [10, 25, 50];  // owning this many doubles that building's output
   const COMET_COST = 50;            // Starlight spent at dusk to draw a comet
-  const DEMAND = 30;                // goods the patrons of one comet will buy
-  const FROST_DEMAND = 60;          // Frost they will buy on top, with Ice Trade
+  // What the patrons of one comet will buy. Each good has its own order, and every
+  // Telescope makes the comet brighter and the crowd bigger.
+  const ORDER = { blocks: [30, 10], lenses: [10, 5] }; // [base, extra per Telescope]
+  const FROST_DEMAND = 60;          // Frost they will buy as well, with Ice Trade
   const PRICE = { blocks: 2, lenses: 8, frost: 1 };
   const BELL_WINDOW = 5;            // seconds either side of dawn or dusk
   const BELL_SECONDS = 20;          // Miner output the bell grants
   const HOLD_COST = 100;            // Starlight to hold the phase
-  const HOLD_SECONDS = 20;
+  const HOLD_SECONDS = 30;
   const GREAT_COST = { blocks: 600, lenses: 250, coin: 1500 };
   const GREAT_REVEAL = 1000;        // Coin ever earned before the foundation shows
   const PEAK_REWARD = 3;            // Constellations per finished peak
@@ -48,8 +50,8 @@
     { id: 'shade', rule: true, name: 'Shade Cloths', text: 'Frost Traps keep collecting through the day at half rate.', cost: { lenses: 40 }, req: (s) => s.total.lenses >= 1 },
     { id: 'nightshift', rule: true, name: 'Night Shift', text: 'At night each Miner also tends the Traps: +4% Frost per Miner.', cost: { coin: 150 }, req: (s) => s.comets >= 1 },
     { id: 'coolant', rule: true, name: 'Coolant Loop', text: 'Cold runoff from each running Grinder keeps one Frost Trap at full rate through the day.', cost: { coin: 200 }, req: (s) => s.comets >= 1 },
-    { id: 'wedging', rule: true, name: 'Frost Wedging', text: 'Masons cut 1% more Blocks from the same Stone for every 100 Frost you hold, up to 50%.', cost: { coin: 300 }, req: (s) => s.comets >= 1 },
-    { id: 'icetrade', rule: true, name: 'Ice Trade', text: `Patrons also buy up to ${FROST_DEMAND} Frost per comet, on top of their other orders.`, cost: { coin: 450 }, req: (s) => s.comets >= 1 },
+    { id: 'wedging', rule: true, name: 'Frost Wedging', text: 'Masons split Stone along the frost. They make 1% more Blocks from the same Stone for every 100 Frost you hold, up to 50%.', cost: { coin: 300 }, req: (s) => s.comets >= 1 },
+    { id: 'icetrade', rule: true, name: 'Ice Trade', text: `Patrons also order ${FROST_DEMAND} Frost per comet.`, cost: { coin: 450 }, req: (s) => s.comets >= 1 },
     { id: 'orrery', rule: true, name: 'Orrery', text: `Spend ${HOLD_COST} Starlight to hold the day or the night for ${HOLD_SECONDS} more seconds.`, cost: { coin: 700, lenses: 100 }, req: (s) => s.comets >= 1 },
   ];
   const W = Object.fromEntries(WORKS.map((w) => [w.id, w]));
@@ -69,7 +71,7 @@
       on: { mason: true, grinder: true },
       w: {}, seenB: {}, seenW: {}, seenGreat: false, great: false,
       phase: 'day', left: PHASE, len: PHASE, day: 1, trans: 0, bellAt: -1,
-      market: null, demand: 0, frostDemand: 0, demandFull: 0, frostFull: 0, comets: 0,
+      market: null, orders: { blocks: 0, lenses: 0, frost: 0 }, ordersFull: { blocks: 0, lenses: 0, frost: 0 }, comets: 0,
       effM: 1, effG: 1,
       stars: 0, perks: {}, peak: 1,
       buyN: 1, savedAt: Date.now(),
@@ -104,7 +106,7 @@
     const lensPer = 0.02 * milestoneMult(b.grinder);
     const scopePer = 2 * milestoneMult(b.scope);
     return {
-      night, sun, minerDay, trapNight, masonPer: masonPer * (1 + wedgeBonus(s)), lensPer, scopePer,
+      night, sun, minerDay, trapNight, masonEach: masonPer, masonPer: masonPer * (1 + wedgeBonus(s)), lensPer, scopePer,
       stone: minerDay * b.miner * (night ? 0.5 : sun),
       frost: trapNow * trapShare,
       star: night ? scopePer * b.scope : 0,
@@ -143,6 +145,11 @@
     if (s.left <= 0) flip(s);
   }
 
+  function orderSize(s, twice) {
+    const size = (g) => (ORDER[g][0] + ORDER[g][1] * s.b.scope) * twice;
+    return { blocks: size('blocks'), lenses: size('lenses'), frost: s.w.icetrade ? FROST_DEMAND * twice : 0 };
+  }
+
   // Dawn or dusk. Dusk is when Starlight draws a comet and patrons climb up.
   function flip(s) {
     s.trans++;
@@ -151,8 +158,8 @@
       if (s.b.scope > 0 && s.res.starlight >= COMET_COST) {
         s.res.starlight -= COMET_COST;
         const twice = isMidsummer(s) ? 2 : 1;
-        s.demandFull = s.demand = DEMAND * twice;
-        s.frostFull = s.frostDemand = s.w.icetrade ? FROST_DEMAND * twice : 0;
+        s.ordersFull = orderSize(s, twice);
+        s.orders = { ...s.ordersFull };
         s.market = 'night';
         s.comets++;
         if (s === S) say(s.comets === 1 ? 'A comet! Patrons climb the path with full purses. Sell them Blocks and Lenses before dawn.' : twice > 1 ? 'A midsummer comet. Twice the patrons are on the path.' : 'A comet crosses the peak. Patrons are here until dawn.');
@@ -164,13 +171,13 @@
       s.day++;
       if (s.market === 'night' && s.perks.longtail) {
         s.market = 'day';
-        s.demand = s.demandFull;
-        s.frostDemand = s.w.icetrade ? s.frostFull || FROST_DEMAND : 0;
+        s.orders = { ...s.ordersFull };
+        if (s.w.icetrade && !s.orders.frost) s.orders.frost = FROST_DEMAND;
       } else {
         s.market = null;
       }
     }
-    if (!s.market) s.demand = s.frostDemand = 0;
+    if (!s.market) s.orders = { blocks: 0, lenses: 0, frost: 0 };
     s.len = PHASE;
     s.left += PHASE;
   }
@@ -272,11 +279,10 @@
 
   function sell(good, n) {
     if (!S.market) return 0;
-    const pool = good === 'frost' ? 'frostDemand' : 'demand';
-    n = Math.max(0, Math.min(n, S[pool], Math.floor(S.res[good])));
+    n = Math.max(0, Math.min(n, S.orders[good], Math.floor(S.res[good])));
     if (!n) return 0;
     S.res[good] -= n;
-    S[pool] -= n;
+    S.orders[good] -= n;
     gain(S, 'coin', n * PRICE[good]);
     reveal(S);
     return n;
@@ -330,7 +336,7 @@
   const ui = {};
   for (const id of ['scene', 'hint', 'cycleFill', 'cycleLabel', 'chips', 'hold', 'market', 'marketHead', 'marketRows', 'status', 'log',
     'buildings', 'works', 'built', 'builtHead', 'perks', 'starsHead', 'peak', 'saveNote', 'skyNight', 'skyDusk', 'stars', 'sun', 'moon',
-    'comet', 'dome', 'great']) ui[id] = $(id);
+    'comet', 'dome', 'great', 'artBell', 'artTraps', 'artShade', 'artHut', 'artOrrery']) ui[id] = $(id);
   let bRefs = {}, wRefs = {}, chipRefs = {}, pRefs = {}, mRefs = {}, greatRef = null;
   let bSig = '', wSig = '', chipSig = '', pSig = '';
   function resetDrawing() {
@@ -393,13 +399,17 @@
       const btn = el('button', 'buy');
       btn.type = 'button';
       const count = el('span', 'count', '0');
-      const desc = el('span', 'desc');
+      const head = el('span', 'head');
+      head.append(el('span', 'name', b.name), count);
+      const flow = el('span', 'flow');
+      const desc = el('span', 'desc full');
       const { row, parts } = costRow(b.cost);
       const next = el('span', 'next');
-      btn.append(el('span', 'name', b.name), count, desc, row, next);
+      row.appendChild(next);
+      btn.append(head, flow, desc, row);
       btn.addEventListener('click', () => buyBuilding(b.id));
       box.appendChild(btn);
-      const ref = { box, count, desc, parts, next };
+      const ref = { box, count, flow, desc, parts, next };
       if (b.toggle) {
         ref.toggle = el('button', 'toggle');
         ref.toggle.type = 'button';
@@ -527,6 +537,11 @@
     ui.moon.setAttribute('transform', night ? `translate(${x.toFixed(1)} ${y.toFixed(1)})` : away);
     ui.comet.setAttribute('opacity', S.market === 'night' ? '1' : '0');
     ui.dome.setAttribute('opacity', S.b.scope > 0 && !S.great ? '1' : '0');
+    ui.artBell.setAttribute('opacity', S.w.bell ? '1' : '0');
+    ui.artTraps.setAttribute('opacity', S.b.trap > 0 ? '1' : '0');
+    ui.artShade.setAttribute('opacity', S.w.shade ? '1' : '0');
+    ui.artHut.setAttribute('opacity', S.b.miner > 0 ? '1' : '0');
+    ui.artOrrery.setAttribute('opacity', S.w.orrery ? '1' : '0');
     ui.great.setAttribute('opacity', S.great ? '1' : '0');
     document.body.classList.toggle('night', night);
     ui.cycleFill.style.width = (100 * p).toFixed(1) + '%';
@@ -537,13 +552,38 @@
     ui.hint.textContent = ring ? 'Ring the bell now' : 'Quarry the slope';
   }
 
+  // What all of one building make and use right now, shown on its own card.
+  function paintFlow(node, id, c) {
+    const n = S.b[id];
+    let parts = [];
+    if (n > 0) {
+      const paused = (id === 'mason' || id === 'grinder') && !S.on[id];
+      if (paused) parts = [['', 'paused']];
+      else if (id === 'miner') parts = [['stone', '+' + fmt(c.stone)]];
+      else if (id === 'trap') parts = c.frost > 0 ? [['frost', '+' + fmt(c.frost)]] : [['', 'waiting for night']];
+      else if (id === 'mason') parts = [['blocks', '+' + fmt(c.blocks * S.effM)], ['stone', '−' + fmt(c.masonStone * S.effM)]];
+      else if (id === 'grinder') parts = [['lenses', '+' + fmt(c.lenses * S.effG)], ['stone', '−' + fmt(c.grindStone * S.effG)], ['frost', '−' + fmt(c.grindFrost * S.effG)]];
+      else parts = c.star > 0 ? [['starlight', '+' + fmt(c.star)]] : [['', 'waiting for night']];
+    }
+    const key = parts.map((p) => p.join(':')).join('|');
+    if (node.dataset.key === key) return;
+    node.dataset.key = key;
+    node.textContent = '';
+    parts.forEach(([r, text], i) => {
+      const span = el('span', i === 0 ? 'out' : 'use');
+      if (r) span.append(el('i', 'ico ' + r, RES[r].ico), ' ' + text + '/s');
+      else span.textContent = text;
+      node.appendChild(span);
+    });
+  }
+
   function buildingText(id, c) {
     switch (id) {
-      case 'miner': return `Digs ${fmt(c.minerDay)} Stone a second by day and half that at night.`;
-      case 'trap': return `Catches ${fmt(c.trapNight)} Frost a second at night${S.w.shade ? ', and half that by day' : ', and nothing by day'}.`;
-      case 'mason': return `Cuts 4 Stone into a Block. Each makes ${fmt(c.masonPer)} Blocks a second.`;
-      case 'grinder': return `Grinds 2 Stone and 3 Frost into a Lens. Each makes ${fmt(c.lensPer)} Lenses a second.`;
-      default: return `Gathers ${fmt(c.scopePer)} Starlight a second at night. ${COMET_COST} Starlight at dusk draws a comet.`;
+      case 'miner': return `Each digs ${fmt(c.minerDay)} Stone/s by day, half at night.`;
+      case 'trap': return `Each catches ${fmt(c.trapNight)} Frost/s at night${S.w.shade ? ', half by day' : ', nothing by day'}.`;
+      case 'mason': return `Each cuts ${fmt(c.masonEach * 4)} Stone into ${fmt(c.masonPer)} Blocks/s${wedgeBonus(S) > 0 ? ` (+${Math.round(wedgeBonus(S) * 100)}% from Frost Wedging)` : ''}.`;
+      case 'grinder': return `Each grinds 2 Stone and 3 Frost into a Lens, ${fmt(c.lensPer)} Lenses/s.`;
+      default: return `Each gathers ${fmt(c.scopePer)} Starlight/s at night. ${COMET_COST} at dusk draws a comet, and more Telescopes bring more patrons.`;
     }
   }
 
@@ -570,7 +610,7 @@
     };
     for (const [r, ref] of Object.entries(chipRefs)) {
       ref.num.textContent = whole(S.res[r]);
-      ref.rate.textContent = r === 'coin' ? 'from patrons' : signed(rates[r]) + ' a second';
+      ref.rate.textContent = r === 'coin' ? 'from patrons' : signed(rates[r]) + '/s';
     }
 
     ui.hold.hidden = !S.w.orrery;
@@ -581,12 +621,12 @@
 
     ui.market.hidden = !S.market;
     if (S.market) {
-      ui.marketHead.textContent = `Patrons are here until ${S.market === 'night' ? 'dawn' : 'dusk'}. They will buy ${S.demand} more Blocks or Lenses${S.w.icetrade ? ` and ${S.frostDemand} more Frost` : ''}.`;
+      ui.marketHead.textContent = `A comet is overhead. Patrons are buying until ${S.market === 'night' ? 'dawn' : 'dusk'}.`;
       for (const [good, ref] of Object.entries(mRefs)) {
         ref.row.hidden = good === 'frost' && !S.w.icetrade;
-        const left = good === 'frost' ? S.frostDemand : S.demand;
+        const left = S.orders[good];
         const can = Math.min(left, Math.floor(S.res[good]));
-        ref.what.textContent = `${RES[good].name}, ${PRICE[good]} Coin each`;
+        ref.what.textContent = left > 0 ? `${RES[good].name}: want ${left} more at ${PRICE[good]} Coin` : `${RES[good].name}: order filled`;
         ref.btns[0].disabled = can < 1;
         ref.btns[1].disabled = can < 10;
         ref.btns[2].disabled = can < 1;
@@ -596,7 +636,7 @@
 
     const notes = [];
     if (isMidsummer(S) && !c.night) notes.push('Midsummer: Stone is tripled today.');
-    if (S.w.wedging) notes.push(`Frost Wedging: +${Math.round(wedgeBonus(S) * 100)}% Blocks from the Frost you hold.`);
+    
     if (S.b.scope > 0 && !c.night && !S.market) notes.push(S.res.starlight >= COMET_COST ? 'Enough Starlight for a comet at dusk.' : `A comet needs ${COMET_COST} Starlight at dusk.`);
     ui.status.textContent = notes.join(' ');
     const warn = [];
@@ -611,12 +651,13 @@
       const ok = canPay(S, cost);
       ref.box.classList.toggle('can', ok);
       ref.box.classList.toggle('cant', !ok);
-      ref.count.textContent = S.b[b.id];
+      ref.count.textContent = '×' + S.b[b.id];
       ref.desc.textContent = buildingText(b.id, c);
+      paintFlow(ref.flow, b.id, c);
       paintCost(ref.parts, cost);
       const nm = nextMilestone(S.b[b.id]);
-      ref.next.textContent = S.b[b.id] > 0 && nm ? `Output doubles at ${nm}.` : '';
-      if (ref.toggle) ref.toggle.textContent = S.on[b.id] ? `${b.name}s are working. Pause them to save their inputs.` : `${b.name}s are paused. Start them again.`;
+      ref.next.textContent = S.b[b.id] > 0 && nm ? `doubles at ${nm}` : '';
+      if (ref.toggle) ref.toggle.textContent = S.on[b.id] ? `Working. Pause the ${b.name}s to save their inputs.` : `Paused. Start the ${b.name}s again.`;
     }
     for (const [id, ref] of Object.entries(wRefs)) {
       const ok = canPay(S, W[id].cost);
