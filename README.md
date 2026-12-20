@@ -60,9 +60,11 @@ Published page: https://claude.ai/artifact/Ya7Lts11cVVYSDvydr7BtM
 
 ## Layout
 
-- `app/waylaid/index.html` — the page. Static HTML; all pricing and planning runs in the browser. It loads
-  `data/static.json` and `data/market.json` relative to itself. Tracker entries live in the viewer's
-  browser (`localStorage` key `waylaid.v1`).
+- `app/waylaid/index.html`, `app.css`, `app.js` — the page. Static files; all pricing and planning runs
+  in the browser. It loads `data/static.json` and `data/market.json` relative to itself. Tracker
+  entries live in the viewer's browser (`localStorage` key `waylaid.v1`). `index.html` is kept small on
+  purpose: the scheduled refresh has to read it and send it back on every run.
+- `app/waylaid/tools/waylaid_snapshot.py` — the copy of the snapshot script the scheduled task runs.
 - `app/waylaid/data/static.json` — the 30 crates with their fills, the 314 Favor recipes with reagents and
   output items, vendor prices. Built by `scripts/waylaid_static.py`; committed, since it only changes
   with a game patch.
@@ -77,26 +79,33 @@ Published page: https://claude.ai/artifact/Ya7Lts11cVVYSDvydr7BtM
     python3 -I scripts/waylaid_snapshot.py app/waylaid/data --prev-state app/waylaid/data/state.json
 
 `state.json` comes from the published artifact (file `data/state.json`). Then republish
-`data/market.json` and `data/state.json` to the artifact; the page and `static.json` stay as they are.
-A scheduled task does this every eight hours (00:24, 08:24 and 16:24 UTC). Like the Prop Curves task,
-its prompt carries a copy of `scripts/waylaid_snapshot.py`; if the script changes here, update the
-task's prompt to match. Keep the runs under 12 hours apart, or no sales get counted.
+`data/market.json` and `data/state.json` to the artifact; `static.json` stays as it is.
+
+A scheduled task does this three times each evening, an hour apart (01:24, 02:24 and 03:24 UTC).
+The auction data refreshes hourly, and sales can only be counted between runs at most three hours
+apart, so each evening adds two one-hour sales windows. Runs further apart refresh prices only.
+
+The task runs the copy of the script stored in the artifact (`tools/waylaid_snapshot.py`,
+`app/waylaid/tools/` here) and checks its SHA-256 against the one written in the task's prompt before
+running it. After changing `scripts/waylaid_snapshot.py`: copy it to `app/waylaid/tools/`, republish
+that file, and put the new hash in the task's prompt.
 
 The task's session can only publish data files together with the page, so it saves the page from the
 artifact, passes it through `--page` (which cuts away the outer skeleton that publishing tool adds, so
 skeletons cannot pile up) and sends it back unchanged. The page in this repository stays the source of
-truth: after editing it, republish `index.html` from here.
+truth: after editing it, republish the changed files from here.
 
 The script needs `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`. In a cloud session whose
 environment holds the Blizzard credential for `oauth.battle.net`, any placeholder value works.
 
 ## Sales estimates
 
-Blizzard publishes listings, not sales. Each run compares the tracked listings with the previous run's
-and counts units priced within 20% of the cheap end that disappeared while they still had more time
-left than the gap between runs, so they cannot have expired. The count is scaled up for the listings
-that were too close to expiry to judge. Cancelled auctions look the same as sales, so the figure leans
-high. A gap of 12 hours or more adds nothing to the history.
+Blizzard publishes listings, not sales, and most new listings on this house show under two hours left, so a
+listing that disappears has usually expired or been reposted. Between two runs the script counts as
+sold only: units missing from a listing that is still up, and listings that vanished from at or below
+the current cheapest price with too long left to have expired (stackable goods sell cheapest first).
+Units posted and bought inside the same window are never seen, so the figure leans low. The page
+stretches the observed hourly pace to 24 hours.
 
 ## After a patch
 

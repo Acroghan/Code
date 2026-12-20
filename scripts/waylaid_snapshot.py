@@ -9,7 +9,9 @@ Usage:
                       its own document in case a publishing tool wrapped it in an outer skeleton
 
 Writes OUT_DIR/market.json (what the page reads) and OUT_DIR/state.json (pass it back as --prev-state
-next time). Sales are estimated from auctions that leave the house before they could have expired.
+next time). Sales are counted between two runs up to three hours apart (the data refreshes hourly):
+units that left at or below the cheapest listing still standing, since stackable goods sell cheapest
+first. Runs further apart refresh the prices only.
 Needs BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET (placeholders work where a proxy injects them).
 """
 import base64, gzip, json, os, sys, time, urllib.parse, urllib.request
@@ -17,7 +19,8 @@ from email.utils import parsedate_to_datetime
 
 API = "https://us.api.blizzard.com"
 TL = {"SHORT": 0, "MEDIUM": 1, "LONG": 2, "VERY_LONG": 3}
-TL_MIN_HOURS = {0: 0, 1: 0.5, 2: 2, 3: 12}   # least time an auction of each class still has left
+TL_MIN_HOURS = {0: 0, 1: 0.5, 2: 2, 3: 8}    # least time an auction of each class still has left
+MAX_GAP_HOURS = 3                            # further apart, too much is posted and sold unseen
 NEAR_FLOOR = 1.2                             # "priced to sell": within 20% of the cheap end
 KEEP_DAYS = 21
 
@@ -87,12 +90,31 @@ def summarize(ls):
     return {"min": ls[0][0], "mkt": round(acc / taken), "qty": total, "n": len(ls), "lad": lad}
 
 
+def sold_between(old, now, gap):
+    """Units of one item bought between two snapshots -> (units, value), or None if nothing could be
+    judged. old, now: the item's listings then and now, [[auction, unit_price, qty, time_left]].
+
+    Counted as bought: units missing from a listing that is still up (an auction cannot be partly
+    cancelled), and listings that vanished from at or below today's cheapest price with too much time
+    left to have expired. Stackable goods sell cheapest first, and most auctions here are short, so a
+    listing that vanished from higher up was undercut and reposted, cancelled, or ran out. Units
+    posted and bought between the two snapshots are never seen, and short auctions that may have
+    expired are not counted, so the result leans low."""
+    now_q = {a[0]: a[2] for a in now}
+    floor = min(a[1] for a in now) if now else summarize(sorted((a[1], a[2]) for a in old))["mkt"] * NEAR_FLOOR
+    sold = [(a[2] - now_q[a[0]], a[1]) for a in old if a[0] in now_q and now_q[a[0]] < a[2]]
+    sold += [(a[2], a[1]) for a in old if a[0] not in now_q and a[1] <= floor and TL_MIN_HOURS[a[3]] > gap]
+    if not sold and not any(a[0] in now_q or TL_MIN_HOURS[a[3]] > gap for a in old):
+        return None
+    return sum(n for n, _ in sold), sum(n * p for n, p in sold)
+
+
 def own_page(path):
     """The page's own document, from its doctype to its closing tag, without any outer wrapper."""
     s = open(path, encoding="utf-8").read()
     a = s.find("<!DOCTYPE html>")
     b = s.find("</html>", a)
-    if a < 0 or b < 0 or b - a < 20000 or "<title>Waylaid ledger</title>" not in s[a:b]:
+    if a < 0 or b < 0 or "<title>Waylaid ledger</title>" not in s[a:b] or 'src="app.js"' not in s[a:b]:
         sys.exit("the saved page does not look like the Waylaid ledger page; not writing anything")
     return s[a:b + 7] + "\n"
 
@@ -133,30 +155,19 @@ def main():
         gap = (t - prev["t"]) / 3600
         if gap < 0.25:
             note = "auction data has not refreshed since the last run; nothing added to sales"
-        elif gap >= 12:
-            note = f"{gap:.1f}h since the last run is too long to tell sales from expiries; sales window skipped"
+        elif gap > MAX_GAP_HOURS:
+            note = f"{gap:.1f}h since the last run: prices refreshed, too long apart to count sales"
         else:
-            now_q = {a[0]: a[2] for ls in listings.values() for a in ls}
             for iid, old in prev.get("listings", {}).items():
-                if int(iid) not in sale_ids or not old:
-                    continue
-                prices = sorted((a[1], a[2]) for a in old)
-                floor = summarize(prices)["mkt"] * NEAR_FLOOR
-                near = [a for a in old if a[1] <= floor]
-                elig = [a for a in near if TL_MIN_HOURS[a[3]] > gap]
-                gone = sum(a[2] - now_q.get(a[0], 0) for a in elig if now_q.get(a[0], 0) < a[2])
-                value = sum((a[2] - now_q.get(a[0], 0)) * a[1] for a in elig if now_q.get(a[0], 0) < a[2])
-                e_qty, n_qty = sum(a[2] for a in elig), sum(a[2] for a in near)
-                s = sales.setdefault(iid, {"h": 0, "u": 0, "us": 0, "v": 0, "d": {}})
-                if e_qty == 0:
+                got = sold_between(old, listings.get(iid, []), gap) if int(iid) in sale_ids and old else None
+                if not got:
                     continue                      # nothing we could have seen sell: no observation
-                scale = min(n_qty / e_qty, 4)
+                s = sales.setdefault(iid, {"h": 0, "u": 0, "v": 0, "d": {}})
                 s["h"] = round(s["h"] + gap, 2)
-                s["u"] += gone
-                s["us"] = round(s["us"] + gone * scale, 1)
-                s["v"] += value
-                if gone:
-                    s["d"][day] = round(s["d"].get(day, 0) + gone * scale, 1)
+                s["u"] += got[0]
+                s["v"] += got[1]
+                if got[0]:
+                    s["d"][day] = s["d"].get(day, 0) + got[0]
             note = f"sales window {gap:.1f}h"
     for iid in sale_ids:
         it = items.get(str(iid))
