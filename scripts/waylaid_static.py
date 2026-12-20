@@ -50,12 +50,20 @@ def get(path, ns, params=None):
             raise
 
 
+def vendor_each(d):
+    """Vendor price of one unit: purchase_price is for a stack of purchase_quantity (vials and drinks sell in fives)."""
+    p, q = d.get("purchase_price"), d.get("purchase_quantity") or 1
+    if not p:
+        return p
+    return p // q if p % q == 0 else round(p / q, 2)
+
+
 def item(item_id):
     for ns in ITEM_NS:
         d = get(f"/data/wow/item/{item_id}", ns)
         if d:
             prev = d.get("preview_item") or {}
-            return {"name": d.get("name"), "sell": d.get("sell_price"), "buy": d.get("purchase_price"),
+            return {"name": d.get("name"), "sell": d.get("sell_price"), "buy": vendor_each(d),
                     "bind": (prev.get("binding") or {}).get("type"),
                     "cls": (d.get("item_class") or {}).get("name"),
                     "inv": (d.get("inventory_type") or {}).get("name"),
