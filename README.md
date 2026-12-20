@@ -47,3 +47,56 @@ are ignored. Yardage ladders get a Weibull or lognormal survival fit (whichever 
 weighted least squares); count ladders (receptions, touchdowns) are read directly. Fantasy points are
 scored from the implied means, and the points distribution and touchdown scenarios come from sampling
 each stat independently, which understates the spread a little.
+
+---
+
+# Waylaid ledger
+
+A WoW: Forever tool for Waylaid Crates and Merchant's Favor: what each crate costs per Favor at current
+auction prices, every Favor recipe with its standing, materials, sale price, profit and estimated sales
+per day, and a personal planner for which crates to buy.
+
+Published page: https://claude.ai/artifact/Ya7Lts11cVVYSDvydr7BtM
+
+## Layout
+
+- `app/waylaid/index.html` — the page. Static HTML; all pricing and planning runs in the browser. It loads
+  `data/static.json` and `data/market.json` relative to itself. Tracker entries live in the viewer's
+  browser (`localStorage` key `waylaid.v1`).
+- `app/waylaid/data/static.json` — the 30 crates with their fills, the 314 Favor recipes with reagents and
+  output items, vendor prices. Built by `scripts/waylaid_static.py`; committed, since it only changes
+  with a game patch.
+- `scripts/waylaid_sources.json` — curated inputs for the static build: Favor prices, standing
+  requirements and crate bundles, taken from guide sites (named in the file).
+- `scripts/waylaid_snapshot.py` — downloads one auction house from Blizzard's API and writes
+  `market.json` (prices, price ladders, sales estimates) and `state.json` (the listings it needs to
+  compare against next time). Both are ignored by git and published alongside the page.
+
+## Refreshing prices
+
+    python3 -I scripts/waylaid_snapshot.py app/waylaid/data --prev-state app/waylaid/data/state.json
+
+`state.json` comes from the published artifact (file `data/state.json`). Then republish
+`data/market.json` and `data/state.json` to the artifact; the page and `static.json` stay as they are.
+A scheduled task does this every six hours. Like the Prop Curves task, its prompt carries a copy of
+`scripts/waylaid_snapshot.py`; if the script changes here, update the task's prompt to match.
+
+The script needs `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`. In a cloud session whose
+environment holds the Blizzard credential for `oauth.battle.net`, any placeholder value works.
+
+## Sales estimates
+
+Blizzard publishes listings, not sales. Each run compares the tracked listings with the previous run's
+and counts units priced within 20% of the cheap end that disappeared while they still had more time
+left than the gap between runs, so they cannot have expired. The count is scaled up for the listings
+that were too close to expiry to judge. Cancelled auctions look the same as sales, so the figure leans
+high. A gap of 12 hours or more adds nothing to the history.
+
+## After a patch
+
+    python3 -I scripts/waylaid_static.py ~/.cache/wow-forever/recipes-us.json app/waylaid/data
+    python3 -I scripts/waylaid_snapshot.py app/waylaid/data --prev-state STATE --static app/waylaid/data/static.json
+
+The first command needs a fresh recipe dump from the wow-forever skill (`forever_api.py recipes Alchemy
+--refresh` rebuilds it). The second keeps the sales history while taking the new item lists. Republish
+all three data files.

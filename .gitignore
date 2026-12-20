@@ -2,3 +2,5 @@
 app/data/
 *.pyc
 __pycache__/
+app/waylaid/data/market.json
+app/waylaid/data/state.json

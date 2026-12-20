@@ -1,0 +1,4217 @@
+{
+"note": "Curated inputs for scripts/waylaid_static.py. Recipe list, Favor prices and standing requirements: metammo.com/wow-forever/merchants-favor (checked against live client build 1.60.1.71427 on 2026-12-17), cross-checked with wow-professions.com. Crate bundles and payouts: wow-professions.com, timesaver.gg, talentsforever.com. Artisan payouts and Artisan silver are player-reported, not confirmed.",
+"vendor_items": [
+3371,
+3372,
+8925,
+18256,
+2320,
+2321,
+4291,
+8343,
+14341,
+2880,
+3466,
+3857,
+4289,
+2604,
+2605,
+4340,
+4341,
+4342,
+6260,
+6261,
+10290,
+2324,
+2325,
+159,
+1179,
+1205,
+1708,
+1645,
+8766,
+2678,
+2692,
+3713,
+247786,
+4399,
+4400
+],
+"extra_price_items": [
+262888,
+262889,
+262890
+],
+"crates": [
+{
+"id": 248684,
+"name": "Apprentice Textiles",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "gathered",
+"favor": 5,
+"silver": 250,
+"bundles": [
+[
+40,
+"Linen Cloth"
+],
+[
+20,
+"Light Leather"
+]
+]
+},
+{
+"id": 248683,
+"name": "Apprentice Ore",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "gathered",
+"favor": 5,
+"silver": 250,
+"bundles": [
+[
+20,
+"Copper Ore"
+],
+[
+20,
+"Tin Ore"
+]
+]
+},
+{
+"id": 248682,
+"name": "Apprentice Herbs",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "gathered",
+"favor": 5,
+"silver": 250,
+"bundles": [
+[
+20,
+"Peacebloom"
+],
+[
+20,
+"Silverleaf"
+],
+[
+10,
+"Earthroot"
+],
+[
+10,
+"Mageroyal"
+],
+[
+10,
+"Briarthorn"
+]
+]
+},
+{
+"id": 248685,
+"name": "Apprentice Curiosities",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "gathered",
+"favor": 5,
+"silver": 250,
+"bundles": [
+[
+20,
+"Strange Dust"
+],
+[
+4,
+"Greater Magic Essence"
+],
+[
+6,
+"Small Glimmering Shard"
+],
+[
+2,
+"Large Glimmering Shard"
+]
+]
+},
+{
+"id": 248702,
+"name": "Apprentice Fabrics",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "crafted",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+2,
+"Cured Light Hide"
+],
+[
+20,
+"Bolt of Linen Cloth"
+]
+]
+},
+{
+"id": 248703,
+"name": "Apprentice Ingots",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "crafted",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+20,
+"Copper Bar"
+],
+[
+20,
+"Tin Bar"
+],
+[
+10,
+"Bronze Bar"
+]
+]
+},
+{
+"id": 248704,
+"name": "Apprentice Parts",
+"tier": "Apprentice",
+"lvl": 10,
+"kind": "crafted",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+16,
+"Handful of Copper Bolts"
+],
+[
+16,
+"Copper Tube"
+],
+[
+4,
+"Copper Modulator"
+]
+]
+},
+{
+"id": 248688,
+"name": "Journeyman Textiles",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "gathered",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+40,
+"Wool Cloth"
+],
+[
+40,
+"Silk Cloth"
+],
+[
+20,
+"Medium Leather"
+]
+]
+},
+{
+"id": 248687,
+"name": "Journeyman Ore",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "gathered",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+10,
+"Silver Ore"
+],
+[
+20,
+"Iron Ore"
+]
+]
+},
+{
+"id": 248686,
+"name": "Journeyman Herbs",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "gathered",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+10,
+"Stranglekelp"
+],
+[
+10,
+"Bruiseweed"
+],
+[
+10,
+"Wild Steelbloom"
+],
+[
+10,
+"Grave Moss"
+],
+[
+10,
+"Kingsblood"
+]
+]
+},
+{
+"id": 248689,
+"name": "Journeyman Curiosities",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "gathered",
+"favor": 10,
+"silver": 500,
+"bundles": [
+[
+20,
+"Soul Dust"
+],
+[
+4,
+"Greater Astral Essence"
+],
+[
+6,
+"Small Glowing Shard"
+],
+[
+2,
+"Large Glowing Shard"
+]
+]
+},
+{
+"id": 248705,
+"name": "Journeyman Fabrics",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "crafted",
+"favor": 20,
+"silver": 1000,
+"bundles": [
+[
+6,
+"Bolt of Woolen Cloth"
+],
+[
+10,
+"Bolt of Silk Cloth"
+],
+[
+2,
+"Cured Medium Hide"
+]
+]
+},
+{
+"id": 248706,
+"name": "Journeyman Ingots",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "crafted",
+"favor": 20,
+"silver": 1000,
+"bundles": [
+[
+10,
+"Silver Bar"
+],
+[
+20,
+"Iron Bar"
+]
+]
+},
+{
+"id": 248707,
+"name": "Journeyman Parts",
+"tier": "Journeyman",
+"lvl": 10,
+"kind": "crafted",
+"favor": 20,
+"silver": 1000,
+"bundles": [
+[
+8,
+"Bronze Tube"
+],
+[
+7,
+"Whirring Bronze Gizmo"
+],
+[
+4,
+"Bronze Framework"
+],
+[
+45,
+"Gold Power Core"
+]
+]
+},
+{
+"id": 248693,
+"name": "Expert Textiles",
+"tier": "Expert",
+"lvl": 20,
+"kind": "gathered",
+"favor": 15,
+"silver": 750,
+"bundles": [
+[
+40,
+"Mageweave Cloth"
+],
+[
+20,
+"Heavy Leather"
+]
+]
+},
+{
+"id": 248692,
+"name": "Expert Ore",
+"tier": "Expert",
+"lvl": 20,
+"kind": "gathered",
+"favor": 15,
+"silver": 750,
+"bundles": [
+[
+10,
+"Gold Ore"
+],
+[
+20,
+"Mithril Ore"
+]
+]
+},
+{
+"id": 248690,
+"name": "Earthly Expert Herbs",
+"tier": "Expert",
+"lvl": 20,
+"kind": "gathered",
+"favor": 15,
+"silver": 750,
+"bundles": [
+[
+20,
+"Liferoot"
+],
+[
+10,
+"Fadeleaf"
+],
+[
+10,
+"Goldthorn"
+],
+[
+10,
+"Khadgar's Whisker"
+]
+]
+},
+{
+"id": 248691,
+"name": "Flowering Expert Herbs",
+"tier": "Expert",
+"lvl": 20,
+"kind": "gathered",
+"favor": 15,
+"silver": 750,
+"bundles": [
+[
+10,
+"Wintersbite"
+],
+[
+10,
+"Firebloom"
+],
+[
+20,
+"Purple Lotus"
+],
+[
+10,
+"Arthas' Tears"
+]
+]
+},
+{
+"id": 248694,
+"name": "Expert Curiosities",
+"tier": "Expert",
+"lvl": 20,
+"kind": "gathered",
+"favor": 15,
+"silver": 750,
+"bundles": [
+[
+20,
+"Vision Dust"
+],
+[
+4,
+"Greater Mystic Essence"
+],
+[
+6,
+"Small Radiant Shard"
+],
+[
+2,
+"Large Radiant Shard"
+]
+]
+},
+{
+"id": 248708,
+"name": "Expert Fabrics",
+"tier": "Expert",
+"lvl": 20,
+"kind": "crafted",
+"favor": 30,
+"silver": 1500,
+"bundles": [
+[
+8,
+"Bolt of Mageweave"
+],
+[
+2,
+"Cured Heavy Hide"
+]
+]
+},
+{
+"id": 248709,
+"name": "Expert Ingots",
+"tier": "Expert",
+"lvl": 20,
+"kind": "crafted",
+"favor": 30,
+"silver": 1500,
+"bundles": [
+[
+20,
+"Mithril Bar"
+],
+[
+15,
+"Steel Bar"
+],
+[
+10,
+"Gold Bar"
+]
+]
+},
+{
+"id": 248710,
+"name": "Expert Parts",
+"tier": "Expert",
+"lvl": 20,
+"kind": "crafted",
+"favor": 30,
+"silver": 1500,
+"bundles": [
+[
+8,
+"Iron Strut"
+],
+[
+5,
+"Mithril Tube"
+],
+[
+12,
+"Unstable Trigger"
+],
+[
+5,
+"Mithril Casing"
+]
+]
+},
+{
+"id": 248698,
+"name": "Artisan Textiles",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "gathered",
+"favor": 20,
+"silver": null,
+"bundles": [
+[
+40,
+"Runecloth"
+],
+[
+20,
+"Thick Leather"
+],
+[
+20,
+"Rugged Leather"
+]
+]
+},
+{
+"id": 248697,
+"name": "Artisan Ore",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "gathered",
+"favor": 20,
+"silver": null,
+"bundles": [
+[
+10,
+"Truesilver Ore"
+],
+[
+20,
+"Thorium Ore"
+],
+[
+20,
+"Dark Iron Ore"
+]
+]
+},
+{
+"id": 248695,
+"name": "Earthly Artisan Herbs",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "gathered",
+"favor": 20,
+"silver": null,
+"bundles": [
+[
+10,
+"Golden Sansam"
+],
+[
+20,
+"Sungrass"
+],
+[
+10,
+"Blindweed"
+],
+[
+10,
+"Ghost Mushroom"
+],
+[
+10,
+"Gromsblood"
+]
+]
+},
+{
+"id": 248696,
+"name": "Flowering Artisan Herbs",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "gathered",
+"favor": 20,
+"silver": null,
+"bundles": [
+[
+20,
+"Dreamfoil"
+],
+[
+20,
+"Mountain Silversage"
+],
+[
+20,
+"Plaguebloom"
+],
+[
+20,
+"Icecap"
+]
+]
+},
+{
+"id": 248699,
+"name": "Artisan Curiosities",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "gathered",
+"favor": 20,
+"silver": null,
+"bundles": [
+[
+20,
+"Dream Dust"
+],
+[
+4,
+"Greater Nether Essence"
+],
+[
+6,
+"Small Brilliant Shard"
+],
+[
+2,
+"Large Brilliant Shard"
+]
+]
+},
+{
+"id": 248711,
+"name": "Artisan Fabrics",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "crafted",
+"favor": 40,
+"silver": null,
+"bundles": [
+[
+8,
+"Bolt of Runecloth"
+],
+[
+2,
+"Cured Thick Hide"
+]
+]
+},
+{
+"id": 248712,
+"name": "Artisan Ingots",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "crafted",
+"favor": 40,
+"silver": null,
+"bundles": [
+[
+2,
+"Dark Iron Bar"
+],
+[
+10,
+"Truesilver Bar"
+],
+[
+20,
+"Thorium Bar"
+]
+]
+},
+{
+"id": 248713,
+"name": "Artisan Parts",
+"tier": "Artisan",
+"lvl": 35,
+"kind": "crafted",
+"favor": 40,
+"silver": null,
+"bundles": [
+[
+5,
+"Thorium Widget"
+],
+[
+5,
+"Truesilver Transformer"
+],
+[
+2,
+"Thorium Tube"
+]
+]
+}
+],
+"recipes": [
+{
+"prof": "Alchemy",
+"name": "Elixir of Lesser Spirit",
+"item": "Recipe: Elixir of Lesser Spirit",
+"skill": 65,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Lesser Mageblood Elixir",
+"item": "Recipe: Lesser Mageblood Elixir",
+"skill": 75,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Lesser Intellect",
+"item": "Recipe: Elixir of Lesser Intellect",
+"skill": 95,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Lesser Cleric's Elixir",
+"item": "Recipe: Lesser Cleric's Elixir",
+"skill": 95,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Lesser Arcane Elixir",
+"item": "Recipe: Lesser Arcane Elixir",
+"skill": 120,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Mender's Potion",
+"item": "Recipe: Mender's Potion",
+"skill": 130,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Spellblasting Potion",
+"item": "Recipe: Spellblasting Potion",
+"skill": 135,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Frenzy Potion",
+"item": "Recipe: Frenzy Potion",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Greater Spirit",
+"item": "Recipe: Elixir of Greater Spirit",
+"skill": 165,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Greater Mageblood Elixir",
+"item": "Recipe: Greater Mageblood Elixir",
+"skill": 175,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Greater Cleric's Elixir",
+"item": "Recipe: Greater Cleric's Elixir",
+"skill": 195,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Greater Fortitude",
+"item": "Recipe: Elixir of Greater Fortitude",
+"skill": 200,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Dragonfire Potion",
+"item": "Recipe: Dragonfire Potion",
+"skill": 245,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 35,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of the Phalanx",
+"item": "Recipe: Elixir of the Phalanx",
+"skill": 250,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Caustic Smog Potion",
+"item": "Recipe: Caustic Smog Potion",
+"skill": 265,
+"rep": "Honored",
+"favor": 180,
+"lvl": 45,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Cunning",
+"item": "Recipe: Elixir of Cunning",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Ferocity",
+"item": "Recipe: Elixir of Ferocity",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Sages",
+"item": "Recipe: Elixir of Sages",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of the Whale",
+"item": "Recipe: Elixir of the Whale",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Potion of Venomous Blood",
+"item": "Recipe: Potion of Venomous Blood",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 30,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of the Owl",
+"item": "Recipe: Elixir of the Owl",
+"skill": 280,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Major Mender's Potion",
+"item": "Recipe: Major Mender's Potion",
+"skill": 280,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Potion of Elemental Purging",
+"item": "Recipe: Potion of Elemental Purging",
+"skill": 280,
+"rep": "Honored",
+"favor": 180,
+"lvl": 40,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Nature Power",
+"item": "Recipe: Elixir of Nature Power",
+"skill": 285,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of Wicked Regeneration",
+"item": "Recipe: Elixir of Wicked Regeneration",
+"skill": 285,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Major Spellblasting Potion",
+"item": "Recipe: Major Spellblasting Potion",
+"skill": 285,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Major Frenzy Potion",
+"item": "Recipe: Major Frenzy Potion",
+"skill": 290,
+"rep": "Honored",
+"favor": 240,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Alchemy",
+"name": "Elixir of the Grizzly",
+"item": "Recipe: Elixir of the Grizzly",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": 55,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Chain Belt",
+"item": "Plans: Acolyte's Chain Belt",
+"skill": 45,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Chain Belt",
+"item": "Plans: Crusader's Chain Belt",
+"skill": 45,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Chain Belt",
+"item": "Plans: Guard's Chain Belt",
+"skill": 45,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Chain Belt",
+"item": "Plans: Protector's Chain Belt",
+"skill": 45,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Chain Belt",
+"item": "Plans: Veteran's Chain Belt",
+"skill": 45,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Gloves",
+"item": "Plans: Acolyte's Gloves",
+"skill": 80,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Gloves",
+"item": "Plans: Crusader's Gloves",
+"skill": 80,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Gloves",
+"item": "Plans: Guard's Gloves",
+"skill": 80,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Gloves",
+"item": "Plans: Protector's Gloves",
+"skill": 80,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Gloves",
+"item": "Plans: Veteran's Gloves",
+"skill": 80,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Boots",
+"item": "Plans: Acolyte's Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Boots",
+"item": "Plans: Crusader's Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Boots",
+"item": "Plans: Guard's Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Boots",
+"item": "Plans: Protector's Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Boots",
+"item": "Plans: Veteran's Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Silvered Chain Helm",
+"item": "Plans: Acolyte's Silvered Chain Helm",
+"skill": 95,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Silvered Chain Helm",
+"item": "Plans: Crusader's Silvered Chain Helm",
+"skill": 95,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Silvered Chain Helm",
+"item": "Plans: Guard's Silvered Chain Helm",
+"skill": 95,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Silvered Chain Helm",
+"item": "Plans: Protector's Silvered Chain Helm",
+"skill": 95,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Silvered Chain Helm",
+"item": "Plans: Veteran's Silvered Chain Helm",
+"skill": 95,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Silvered Chain Shirt",
+"item": "Plans: Acolyte's Silvered Chain Shirt",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Cracked Blacksmith Hammer",
+"item": "Plans: Cracked Blacksmith Hammer",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": null,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Silvered Chain Shirt",
+"item": "Plans: Crusader's Silvered Chain Shirt",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Silvered Chain Shirt",
+"item": "Plans: Guard's Silvered Chain Shirt",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Silvered Chain Shirt",
+"item": "Plans: Protector's Silvered Chain Shirt",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Silvered Chain Shirt",
+"item": "Plans: Veteran's Silvered Chain Shirt",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Acolyte's Silvered Chain Leggings",
+"item": "Plans: Acolyte's Silvered Chain Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Crusader's Silvered Chain Leggings",
+"item": "Plans: Crusader's Silvered Chain Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Guard's Silvered Chain Leggings",
+"item": "Plans: Guard's Silvered Chain Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Protector's Silvered Chain Leggings",
+"item": "Plans: Protector's Silvered Chain Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Veteran's Silvered Chain Leggings",
+"item": "Plans: Veteran's Silvered Chain Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Gauntlet",
+"item": "Plans: Justicar's Gauntlet",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Gauntlet",
+"item": "Plans: Officer's Gauntlet",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Gauntlet",
+"item": "Plans: Prefect's Gauntlet",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Gauntlet",
+"item": "Plans: Sentinel's Gauntlet",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Gauntlet",
+"item": "Plans: Warder's Gauntlet",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Mithril Blacksmith Hammer",
+"item": "Plans: Mithril Blacksmith Hammer",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": null,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Pauldrons",
+"item": "Plans: Justicar's Pauldrons",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Pauldrons",
+"item": "Plans: Officer's Pauldrons",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Pauldrons",
+"item": "Plans: Prefect's Pauldrons",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Pauldrons",
+"item": "Plans: Sentinel's Pauldrons",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Pauldrons",
+"item": "Plans: Warder's Pauldrons",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Wristguards",
+"item": "Plans: Justicar's Wristguards",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Wristguard",
+"item": "Plans: Officer's Wristguard",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Wristguard",
+"item": "Plans: Prefect's Wristguard",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Wristguard",
+"item": "Plans: Sentinel's Wristguard",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Wristguard",
+"item": "Plans: Warder's Wristguard",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Sabatons",
+"item": "Plans: Justicar's Sabatons",
+"skill": 240,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Sabatons",
+"item": "Plans: Officer's Sabatons",
+"skill": 240,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Sabatons",
+"item": "Plans: Prefect's Sabatons",
+"skill": 240,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Sabatons",
+"item": "Plans: Sentinel's Sabatons",
+"skill": 240,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Sabatons",
+"item": "Plans: Warder's Sabatons",
+"skill": 240,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Waistguard",
+"item": "Plans: Justicar's Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Waistguard",
+"item": "Plans: Officer's Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Waistguard",
+"item": "Plans: Prefect's Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Waistguard",
+"item": "Plans: Sentinel's Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Thorium Cestus",
+"item": "Plans: Thorium Cestus",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Thorium Greatmace",
+"item": "Plans: Thorium Greatmace",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Waistguard",
+"item": "Plans: Warder's Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Arcanite Blacksmith Hammer",
+"item": "Plans: Arcanite Blacksmith Hammer",
+"skill": 270,
+"rep": "Honored",
+"favor": 90,
+"lvl": null,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Breastplate",
+"item": "Plans: Enriched Thorium Breastplate",
+"skill": 300,
+"rep": "Honored",
+"favor": 120,
+"lvl": 57,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Helm",
+"item": "Plans: Enriched Thorium Helm",
+"skill": 300,
+"rep": "Honored",
+"favor": 120,
+"lvl": 58,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Leggings",
+"item": "Plans: Enriched Thorium Leggings",
+"skill": 300,
+"rep": "Honored",
+"favor": 120,
+"lvl": 58,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Legionite Glaive",
+"item": "Plans: Legionite Glaive",
+"skill": 300,
+"rep": "Honored",
+"favor": 120,
+"lvl": 58,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Mystic Mushroom",
+"item": "Formula: Mystic Mushroom",
+"skill": 130,
+"rep": null,
+"favor": 45,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Polished Driftwood Icon",
+"item": "Formula: Polished Driftwood Icon",
+"skill": 130,
+"rep": null,
+"favor": 45,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Tenets of the Silver Hand",
+"item": "Formula: Tenets of the Silver Hand",
+"skill": 130,
+"rep": null,
+"favor": 45,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Weapon - Insight",
+"item": "Formula: Enchant Weapon - Insight",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a weapon to grant a chance to gain Insight when you cast a spell, which gives +5% Spirit for a short duration."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Weapon - Recovery",
+"item": "Formula: Enchant Weapon - Recovery",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a weapon to grant a chance to trigger Recovery when your attacks are dodged or parried, which heals you for 5% of your maximum health. Cannot occur more than once every 10 sec."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Weapon - Revelation",
+"item": "Formula: Enchant Weapon - Revelation",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a weapon to grant a chance to trigger Revelation when your direct spells fail to deal a critical strike. Revelation grants 100% increased critical strike chance to your next spell cast."
+},
+{
+"prof": "Enchanting",
+"name": "Glimmering Staff",
+"item": "Formula: Glimmering Staff",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Orb of Mystic Insight",
+"item": "Formula: Orb of Mystic Insight",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Orb of Souls",
+"item": "Formula: Orb of Souls",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Soulstaff",
+"item": "Formula: Soulstaff",
+"skill": 140,
+"rep": null,
+"favor": 45,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Agility",
+"item": "Formula: Enchant Necklace - Agility",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a necklace to give +5 Agility."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Deflection",
+"item": "Formula: Enchant Necklace - Deflection",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a necklace to give +5 Defense Skill."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Healing Power",
+"item": "Formula: Enchant Necklace - Healing Power",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a necklace to increase Healing Power by up to 11 and Spell Damage by up to 4."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Spell Power",
+"item": "Formula: Enchant Necklace - Spell Power",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a necklace to increase Spell Damage and Healing by up to 6."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Strength",
+"item": "Formula: Enchant Necklace - Strength",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a necklace to give +5 Strength."
+},
+{
+"prof": "Enchanting",
+"name": "Libram of Invocation",
+"item": "Formula: Libram of Invocation",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 40,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Talons of Wrath",
+"item": "Formula: Talons of Wrath",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 40,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Totem of Ancestral Protection",
+"item": "Formula: Totem of Ancestral Protection",
+"skill": 210,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 40,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Dreamstaff",
+"item": "Formula: Dreamstaff",
+"skill": 220,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Chest - Absorption",
+"item": "Formula: Enchant Chest - Absorption",
+"skill": 220,
+"rep": "Friendly",
+"favor": 120,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants chest armor to give a 25% chance per hit of granting 50 points of damage absorption. Cannot occur more than once every 5 sec."
+},
+{
+"prof": "Enchanting",
+"name": "Radiant Staff",
+"item": "Formula: Radiant Staff",
+"skill": 220,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Truesilver Conduit",
+"item": "Formula: Truesilver Conduit",
+"skill": 220,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Twisting Essence Jar",
+"item": "Formula: Twisting Essence Jar",
+"skill": 220,
+"rep": "Friendly",
+"favor": 120,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Brilliant Wand",
+"item": "Formula: Brilliant Wand",
+"skill": 275,
+"rep": "Honored",
+"favor": 180,
+"lvl": 55,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Boots - Speed",
+"item": "Formula: Enchant Boots - Speed",
+"skill": 280,
+"rep": "Honored",
+"favor": 180,
+"lvl": null,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant 2H Weapon - Mighty Healing Power",
+"item": "Formula: Enchant 2H Weapon - Mighty Healing Power",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a Two-Handed Melee Weapon to increase Healing Power by up to 100 and Spell Damage by up to 34."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant 2H Weapon - Mighty Spell Power",
+"item": "Formula: Enchant 2H Weapon - Mighty Spell Power",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants a Two-Handed Melee Weapon to increase Spell Damage and Healing by up to 55."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant 2H Weapon - Spellblasting",
+"item": "Formula: Enchant 2H Weapon - Spellblasting",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Rare",
+"desc": "Enchants a Two-Handed Melee Weapon to increase Spell Power by 65."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Bracer - Greater Spellpower",
+"item": "Formula: Enchant Bracer - Greater Spellpower",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Rare",
+"desc": "Enchants bracers to give +16 Spell Power."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Bracer - Superior Deflection",
+"item": "Formula: Enchant Bracer - Superior Deflection",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants bracers to give +6 Defense Skill."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Bracer - Superior Intellect",
+"item": "Formula: Enchant Bracer - Superior Intellect",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants bracers to give +9 Intellect."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Cloak - Agility",
+"item": "Formula: Enchant Cloak - Agility",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Rare",
+"desc": "Enchants cloaks to give +5 Agility."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Arcane Power",
+"item": "Formula: Enchant Gloves - Arcane Power",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants gloves to increase Arcane damage by up to 20."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Holy Power",
+"item": "Formula: Enchant Gloves - Holy Power",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants gloves to increase Holy damage by up to 20."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Natural Power",
+"item": "Formula: Enchant Gloves - Natural Power",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Uncommon",
+"desc": "Enchants gloves to increase Nature damage by up to 20."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Superior Strength",
+"item": "Formula: Enchant Gloves - Superior Strength",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Rare",
+"desc": "Enchants gloves to give +15 Strength."
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Off Hand - Wisdom",
+"item": "Formula: Enchant Off Hand - Wisdom",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": null,
+"quality": "Rare",
+"desc": "Enchants an Off Hand to give +6 Intellect and +5 Spirit."
+},
+{
+"prof": "Enchanting",
+"name": "Idol of the Dream",
+"item": "Formula: Idol of the Dream",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": 55,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Libram of Holy Alacrity",
+"item": "Formula: Libram of Holy Alacrity",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": 55,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Enchanting",
+"name": "Totem of Thunder",
+"item": "Formula: Totem of Thunder",
+"skill": 300,
+"rep": "Honored",
+"favor": 240,
+"lvl": 60,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "SAF-T Dynamite",
+"item": "Schematic: SAF-T Dynamite",
+"skill": 25,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "SAF-T Tabs",
+"item": "Schematic: SAF-T Tabs",
+"skill": 25,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "SAF-T Copper Bomb",
+"item": "Schematic: SAF-T Copper Bomb",
+"skill": 55,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Satchel of Copper Bombs",
+"item": "Schematic: Satchel of Copper Bombs",
+"skill": 85,
+"rep": null,
+"favor": 45,
+"lvl": 13,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "EZ-Thro Wrap",
+"item": "Schematic: EZ-Thro Wrap",
+"skill": 100,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "EZ-Thro Copper Bomb XL",
+"item": "Schematic: EZ-Thro Copper Bomb XL",
+"skill": 130,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "No Slip SAF-T Padding",
+"item": "Schematic: No Slip SAF-T Padding",
+"skill": 145,
+"rep": null,
+"favor": 45,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Satchel of Bronze Bombs",
+"item": "Schematic: Satchel of Bronze Bombs",
+"skill": 165,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 28,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Clanking Cord",
+"item": "Schematic: Clanking Cord",
+"skill": 175,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 30,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Gizmo Girdle",
+"item": "Schematic: Gizmo Girdle",
+"skill": 175,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 30,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "SAF-T Bell",
+"item": "Schematic: SAF-T Bell",
+"skill": 175,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Whimsical Waistwrap",
+"item": "Schematic: Whimsical Waistwrap",
+"skill": 175,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 30,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "EZ-Thro Fireproof Fuse",
+"item": "Schematic: EZ-Thro Fireproof Fuse",
+"skill": 190,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Bent Goggles",
+"item": "Schematic: Bent Goggles",
+"skill": 200,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 40,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Dented Goggles",
+"item": "Schematic: Dented Goggles",
+"skill": 200,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 40,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Floppy Goggles",
+"item": "Schematic: Floppy Goggles",
+"skill": 200,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 40,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Stuckbutton Goggles",
+"item": "Schematic: Stuckbutton Goggles",
+"skill": 200,
+"rep": "Friendly",
+"favor": 180,
+"lvl": 40,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Compact Critter Carrier",
+"item": "Schematic: Compact Critter Carrier",
+"skill": 225,
+"rep": "Honored",
+"favor": 270,
+"lvl": 40,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Emergency Field Cloak",
+"item": "Schematic: Emergency Field Cloak",
+"skill": 225,
+"rep": "Honored",
+"favor": 270,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Satchel of Iron Bombs",
+"item": "Schematic: Satchel of Iron Bombs",
+"skill": 230,
+"rep": "Honored",
+"favor": 270,
+"lvl": 41,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Gnomish Army Knife",
+"item": "Schematic: Gnomish Army Knife",
+"skill": 250,
+"rep": "Honored",
+"favor": 270,
+"lvl": null,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "SAF-T Disposable Parachute",
+"item": "Schematic: SAF-T Disposable Parachute",
+"skill": 250,
+"rep": "Honored",
+"favor": 270,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Loot-A-Rang",
+"item": "Schematic: Loot-A-Rang",
+"skill": 275,
+"rep": "Honored",
+"favor": 270,
+"lvl": null,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Satchel of Dark Iron Bombs",
+"item": "Schematic: Satchel of Dark Iron Bombs",
+"skill": 285,
+"rep": "Honored",
+"favor": 270,
+"lvl": 52,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Gnomish Poultryizer",
+"item": "Schematic: Gnomish Poultryizer",
+"skill": 300,
+"rep": "Honored",
+"favor": 360,
+"lvl": 60,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Stealthman 52",
+"item": "Schematic: Stealthman 52",
+"skill": 300,
+"rep": "Honored",
+"favor": 360,
+"lvl": 55,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Ultralight Goblin Glider",
+"item": "Schematic: Ultralight Goblin Glider",
+"skill": 300,
+"rep": "Honored",
+"favor": 360,
+"lvl": null,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Engineering",
+"name": "Ultrasafe Rechargeable Battery",
+"item": "Schematic: Ultrasafe Rechargeable Battery",
+"skill": 300,
+"rep": "Honored",
+"favor": 360,
+"lvl": 60,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Belt",
+"item": "Pattern: Brawler's Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Belt",
+"item": "Pattern: Defender's Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Belt",
+"item": "Pattern: Stormrider's Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Belt",
+"item": "Pattern: Totemic Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Belt",
+"item": "Pattern: Trapper's Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Belt",
+"item": "Pattern: Wisdom's Leather Belt",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Gloves",
+"item": "Pattern: Brawler's Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Gloves",
+"item": "Pattern: Defender's Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Gloves",
+"item": "Pattern: Stormrider's Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Gloves",
+"item": "Pattern: Totemic Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Gloves",
+"item": "Pattern: Trapper's Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Gloves",
+"item": "Pattern: Wisdom's Leather Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Boots",
+"item": "Pattern: Brawler's Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Boots",
+"item": "Pattern: Defender's Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Boots",
+"item": "Pattern: Stormrider's Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Boots",
+"item": "Pattern: Totemic Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Boots",
+"item": "Pattern: Trapper's Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Boots",
+"item": "Pattern: Wisdom's Leather Boots",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Hood",
+"item": "Pattern: Brawler's Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Hood",
+"item": "Pattern: Defender's Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Hood",
+"item": "Pattern: Stormrider's Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Hood",
+"item": "Pattern: Totemic Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Hood",
+"item": "Pattern: Trapper's Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Hood",
+"item": "Pattern: Wisdom's Leather Hood",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Tunic",
+"item": "Pattern: Brawler's Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Tunic",
+"item": "Pattern: Defender's Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Tunic",
+"item": "Pattern: Stormrider's Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Tunic",
+"item": "Pattern: Totemic Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Tunic",
+"item": "Pattern: Trapper's Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Tunic",
+"item": "Pattern: Wisdom's Leather Tunic",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Brawler's Leather Legguards",
+"item": "Pattern: Brawler's Leather Legguards",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Defender's Leather Kilt",
+"item": "Pattern: Defender's Leather Kilt",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Kilt",
+"item": "Pattern: Stormrider's Leather Kilt",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Leggings",
+"item": "Pattern: Totemic Leather Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Trapper's Leather Legguards",
+"item": "Pattern: Trapper's Leather Legguards",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Wisdom's Leather Leggings",
+"item": "Pattern: Wisdom's Leather Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Leather Gloves",
+"item": "Pattern: Mender's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Prowler's Leather Gloves",
+"item": "Pattern: Prowler's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skirmisher's Leather Gloves",
+"item": "Pattern: Skirmisher's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skulker's Leather Gloves",
+"item": "Pattern: Skulker's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Gloves",
+"item": "Pattern: Skycaller's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Leather Gloves",
+"item": "Pattern: Stalker's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Gloves",
+"item": "Pattern: Warden's Leather Gloves",
+"skill": 175,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Forceful Thick Armor Kit",
+"item": "Pattern: Forceful Thick Armor Kit",
+"skill": 185,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 40,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Leather Shoulders",
+"item": "Pattern: Mender's Leather Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Mail Shoulders",
+"item": "Pattern: Mender's Mail Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Prowler's Leather Shoulders",
+"item": "Pattern: Prowler's Leather Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skirmisher's Mail Shoulders",
+"item": "Pattern: Skirmisher's Mail Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skulker's Leather Shoulder",
+"item": "Pattern: Skulker's Leather Shoulder",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Shoulders",
+"item": "Pattern: Skycaller's Leather Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Shoulders",
+"item": "Pattern: Skycaller's Mail Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Shoulders",
+"item": "Pattern: Stalker's Mail Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Shoulders",
+"item": "Pattern: Warden's Leather Shoulders",
+"skill": 210,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Leather Bracers",
+"item": "Pattern: Mender's Leather Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Mail Bracers",
+"item": "Pattern: Mender's Mail Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Prowler's Leather Bracers",
+"item": "Pattern: Prowler's Leather Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skirmisher's Mail Bracers",
+"item": "Pattern: Skirmisher's Mail Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skulker's Leather Bracers",
+"item": "Pattern: Skulker's Leather Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Bracers",
+"item": "Pattern: Skycaller's Leather Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Bracers",
+"item": "Pattern: Skycaller's Mail Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Bracers",
+"item": "Pattern: Stalker's Mail Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Bracers",
+"item": "Pattern: Warden's Leather Bracers",
+"skill": 225,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Leather Boots",
+"item": "Pattern: Mender's Leather Boots",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Mail Sabatons",
+"item": "Pattern: Mender's Mail Sabatons",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mystic Rugged Armor Kit",
+"item": "Pattern: Mystic Rugged Armor Kit",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Uncommon",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Prowler's Leather Boots",
+"item": "Pattern: Prowler's Leather Boots",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skirmisher's Mail Sabatons",
+"item": "Pattern: Skirmisher's Mail Sabatons",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skulker's Leather Boots",
+"item": "Pattern: Skulker's Leather Boots",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Boots",
+"item": "Pattern: Skycaller's Leather Boots",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Sabatons",
+"item": "Pattern: Skycaller's Mail Sabatons",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Sabatons",
+"item": "Pattern: Stalker's Mail Sabatons",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Boots",
+"item": "Pattern: Warden's Leather Boots",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Leather Waistguard",
+"item": "Pattern: Mender's Leather Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Mender's Mail Belt",
+"item": "Pattern: Mender's Mail Belt",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Prowler's Leather Waistguard",
+"item": "Pattern: Prowler's Leather Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skirmisher's Mail Belt",
+"item": "Pattern: Skirmisher's Mail Belt",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skulker's Leather Waistguard",
+"item": "Pattern: Skulker's Leather Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Waistguard",
+"item": "Pattern: Skycaller's Leather Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Belt",
+"item": "Pattern: Skycaller's Mail Belt",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Belt",
+"item": "Pattern: Stalker's Mail Belt",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Waistguard",
+"item": "Pattern: Warden's Leather Waistguard",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Boots",
+"item": "Pattern: Flame Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Boots",
+"item": "Pattern: Pearly Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Boots",
+"item": "Pattern: Pristine Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Boots",
+"item": "Pattern: Shadow Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Boots",
+"item": "Pattern: Shining Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Boots",
+"item": "Pattern: Silky Boots",
+"skill": 60,
+"rep": null,
+"favor": 30,
+"lvl": 12,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Gloves",
+"item": "Pattern: Flame Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Gloves",
+"item": "Pattern: Pearly Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Gloves",
+"item": "Pattern: Pristine Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Gloves",
+"item": "Pattern: Shadow Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Gloves",
+"item": "Pattern: Shining Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Gloves",
+"item": "Pattern: Silky Gloves",
+"skill": 75,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Sash",
+"item": "Pattern: Flame Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Sash",
+"item": "Pattern: Pearly Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Sash",
+"item": "Pattern: Pristine Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Sash",
+"item": "Pattern: Shadow Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Sash",
+"item": "Pattern: Shining Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Sash",
+"item": "Pattern: Silky Sash",
+"skill": 85,
+"rep": null,
+"favor": 30,
+"lvl": 17,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Circlet",
+"item": "Pattern: Flame Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Circlet",
+"item": "Pattern: Pearly Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Circlet",
+"item": "Pattern: Pristine Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Circlet",
+"item": "Pattern: Shadow Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Circlet",
+"item": "Pattern: Shining Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Circlet",
+"item": "Pattern: Silky Circlet",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 20,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Gown",
+"item": "Pattern: Flame Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Gown",
+"item": "Pattern: Pearly Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Gown",
+"item": "Pattern: Pristine Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Gown",
+"item": "Pattern: Shadow Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Gown",
+"item": "Pattern: Shining Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Gown",
+"item": "Pattern: Silky Gown",
+"skill": 110,
+"rep": null,
+"favor": 30,
+"lvl": 22,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Flame Leggings",
+"item": "Pattern: Flame Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Leggings",
+"item": "Pattern: Pearly Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Leggings",
+"item": "Pattern: Pristine Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Leggings",
+"item": "Pattern: Shadow Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Leggings",
+"item": "Pattern: Shining Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Silky Leggings",
+"item": "Pattern: Silky Leggings",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 25,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Handwraps",
+"item": "Pattern: Black Handwraps",
+"skill": 165,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Handwraps",
+"item": "Pattern: Fiery Handwraps",
+"skill": 165,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Handwraps",
+"item": "Pattern: Frothing Handwraps",
+"skill": 165,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Handwraps",
+"item": "Pattern: Golden Handwraps",
+"skill": 165,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Handwraps",
+"item": "Pattern: Radiant Handwraps",
+"skill": 165,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Mageweave Reagent Bag",
+"item": "Pattern: Mageweave Reagent Bag",
+"skill": 190,
+"rep": "Friendly",
+"favor": 60,
+"lvl": null,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherflame Shoulders",
+"item": "Pattern: Netherflame Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherfroth Shoulders",
+"item": "Pattern: Netherfroth Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Nethergeld Shoulders",
+"item": "Pattern: Nethergeld Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherlight Shoulders",
+"item": "Pattern: Netherlight Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherpearl Shoulders",
+"item": "Pattern: Netherpearl Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Nethershine Shoulders",
+"item": "Pattern: Nethershine Shoulders",
+"skill": 195,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 42,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherflame Cuffs",
+"item": "Pattern: Netherflame Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherfroth Cuffs",
+"item": "Pattern: Netherfroth Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Nethergeld Cuffs",
+"item": "Pattern: Nethergeld Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherlight Cuffs",
+"item": "Pattern: Netherlight Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherpearl Cuffs",
+"item": "Pattern: Netherpearl Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Nethershine Cuffs",
+"item": "Pattern: Nethershine Cuffs",
+"skill": 205,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 45,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Waistcord",
+"item": "Pattern: Black Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Waistcord",
+"item": "Pattern: Fiery Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Waistcord",
+"item": "Pattern: Frothing Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Waistcord",
+"item": "Pattern: Gilded Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Waistcord",
+"item": "Pattern: Golden Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Waistcord",
+"item": "Pattern: Radiant Waistcord",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 47,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Runecloth Reagent Bag",
+"item": "Pattern: Runecloth Reagent Bag",
+"skill": 215,
+"rep": "Friendly",
+"favor": 60,
+"lvl": null,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Sandals",
+"item": "Pattern: Black Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Sandals",
+"item": "Pattern: Fiery Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Sandals",
+"item": "Pattern: Frothing Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Sandals",
+"item": "Pattern: Gilded Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Sandals",
+"item": "Pattern: Golden Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Sandals",
+"item": "Pattern: Radiant Sandals",
+"skill": 235,
+"rep": "Honored",
+"favor": 90,
+"lvl": 50,
+"quality": "Rare",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Venomous Smoothie",
+"item": "Recipe: Venomous Smoothie",
+"skill": 25,
+"rep": null,
+"favor": 30,
+"lvl": 1,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Slimy Smoothie",
+"item": "Recipe: Slimy Smoothie",
+"skill": 100,
+"rep": null,
+"favor": 30,
+"lvl": 5,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Mrrggl Smrrthle",
+"item": "Recipe: Mrrggl Smrrthle",
+"skill": 125,
+"rep": null,
+"favor": 30,
+"lvl": 15,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Calcified Smoothie",
+"item": "Recipe: Calcified Smoothie",
+"skill": 180,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 25,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Spicy Smoothie",
+"item": "Recipe: Spicy Smoothie",
+"skill": 200,
+"rep": "Friendly",
+"favor": 60,
+"lvl": 35,
+"quality": "Common",
+"desc": null
+},
+{
+"prof": "Cooking",
+"name": "Wicked Smoothie",
+"item": "Recipe: Wicked Smoothie",
+"skill": 250,
+"rep": "Honored",
+"favor": 90,
+"lvl": 45,
+"quality": "Common",
+"desc": null
+}
+]
+}
