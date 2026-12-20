@@ -68,6 +68,10 @@ Published page: https://claude.ai/artifact/Ya7Lts11cVVYSDvydr7BtM
 - `app/waylaid/data/static.json` — the 30 crates with their fills, the 314 Favor recipes with reagents and
   output items, vendor prices. Built by `scripts/waylaid_static.py`; committed, since it only changes
   with a game patch.
+- `app/waylaid/data/bis.json` — hand-curated raid-consumable flags, keyed by output item id: `core`
+  (a named pick in a spec's raid list), `alt` (situational) or `level` (leveling), with who uses the
+  item. Taken from the Wowhead and Icy Veins spec guides as shown in search-engine summaries; both
+  sites refuse automated readers. Optional: the page works without it. Edit by hand when guides change.
 - `scripts/waylaid_sources.json` — curated inputs for the static build: Favor prices, standing
   requirements and crate bundles, taken from guide sites (named in the file).
 - `scripts/waylaid_snapshot.py` — downloads one auction house from Blizzard's API and writes

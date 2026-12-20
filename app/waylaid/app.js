@@ -9,7 +9,7 @@ const KEY = "waylaid.v1";
 const DEFAULTS = {level:60, favor:0, standing:"Neutral", repin:0, share:15, q:[false,false,false],
   skill:{Alchemy:300, Enchanting:300}, owned:{}, targets:{}, profs:["Alchemy","Enchanting"], kind:"all", standingF:"any",
   crateKind:"all", crateSort:["perFavor",1], recipeSort:["pool",-1]};
-let S = structuredClone(DEFAULTS), ST = null, MK = null, open = {crate:null, recipe:null}, search = "";
+let S = structuredClone(DEFAULTS), ST = null, MK = null, BIS = {items:{}}, open = {crate:null, recipe:null}, search = "";
 
 function load(seed){
   let saved = null;
@@ -115,6 +115,8 @@ function soldPerDay(id){
 
 /* ---------- recipes ---------- */
 const rkey = r => r.prof + "|" + r.name;
+const BIS_TAG = {core:["bis","BiS"], alt:["alt","situational"], level:["","leveling"]};
+const bisTag = x => x.bis ? ` <span class="tag ${BIS_TAG[x.bis.tier][0]}" title="${esc(x.bis.who)}">${BIS_TAG[x.bis.tier][1]}</span>` : "";
 let RC = [];
 function computeRecipes(){
   RC = ST.recipes.map(r => {
@@ -131,7 +133,8 @@ function computeRecipes(){
     const payCrafts = profit > 0 && favorGold != null ? favorGold / profit : null;
     const perDayMine = profit > 0 && sold ? profit * sold.perDay / r.y * S.share / 100 : null;
     const payDays = perDayMine > 0 && favorGold != null ? favorGold / perDayMine : null;
-    return {r, o, kind, mats: ok ? mats : null, ml, price, profit, sold, favorGold, pool, payCrafts, payDays,
+    const bis = (r.out && BIS.items[r.out]) || null;
+    return {r, o, kind, bis, mats: ok ? mats : null, ml, price, profit, sold, favorGold, pool, payCrafts, payDays,
       listed: e ? e.qty : 0, sellers: e ? e.n : 0, key: rkey(r), name: r.name, favor: r.favor, skill: r.skill,
       repN: r.rep ? REP_AT[r.rep] : 0, soldN: sold ? sold.perDay : -1};
   });
@@ -205,9 +208,9 @@ function craftNote(f){
 function recipeRows(){
   const q = search.trim().toLowerCase();
   return RC.filter(x => (!S.profs.length || S.profs.includes(x.r.prof))
-    && (S.kind === "all" || x.kind === S.kind)
+    && (S.kind === "all" || (S.kind === "bis" ? !!x.bis : x.kind === S.kind))
     && (S.standingF === "any" || canBuy(x))
-    && (!q || x.name.toLowerCase().includes(q) || x.r.mats.some(m => nm(m.id).toLowerCase().includes(q))));
+    && (!q || x.name.toLowerCase().includes(q) || x.r.mats.some(m => nm(m.id).toLowerCase().includes(q)) || (x.bis && x.bis.who.toLowerCase().includes(q))));
 }
 function soldCell(x){
   if (x.kind !== "sell") return "";
@@ -229,7 +232,7 @@ function renderRecipes(){
     const r = x.r, tgt = !!S.targets[x.key], own = !!S.owned[x.key];
     const sub = x.kind === "ench" ? "Enchant, sold as a service" : x.kind === "self" ? `Binds when made · ${esc(x.o.inv || x.o.cls || "gear")}` : esc(x.o.effect || r.desc || "");
     h += `<tr class="row" data-recipe="${esc(x.key)}" tabindex="0" aria-expanded="${open.recipe===x.key}">
-      <td class="wrapc"><span class="name">${esc(r.name)}</span> ${own?'<span class="tag good">owned</span>':""}<div class="small">${esc(r.prof)} · ${sub.length>90?sub.slice(0,88)+"…":sub}</div></td>
+      <td class="wrapc"><span class="name">${esc(r.name)}</span>${bisTag(x)} ${own?'<span class="tag good">owned</span>':""}<div class="small">${esc(r.prof)} · ${sub.length>90?sub.slice(0,88)+"…":sub}</div></td>
       <td class="num">${r.skill}</td>
       <td>${r.rep ? `<span class="tag ${canBuy(x)?"":"warn"}">${r.rep}</span>` : '<span class="small">none</span>'}</td>
       <td class="num">${r.favor}<div class="small">${x.favorGold!=null?money(x.favorGold):""}</div></td>
@@ -255,6 +258,7 @@ function recipeDetail(x){
   if (x.kind === "ench") h += `<li>${esc(r.desc || "An enchant applied straight to a customer's item.")}</li><li>Cannot be listed. Income is whatever you charge on top of ${money(x.mats)} of materials.</li>`;
   else {
     if (x.o.effect) h += `<li>${esc(x.o.effect)}</li>`;
+    if (x.bis) h += `<li><strong>${x.bis.tier==="core"?"Raid pick":x.bis.tier==="alt"?"Situational":"Leveling"}:</strong> ${esc(x.bis.who)}.${x.bis.note?" "+esc(x.bis.note):""}</li>`;
     if (x.o.stats) h += `<li>${x.o.stats.map(esc).join(", ")}</li>`;
     if (x.kind === "self") h += `<li>Binds when picked up: only the crafter can use it.${x.o.req?` Requires level ${x.o.req}.`:""}</li>`;
     else {
@@ -280,7 +284,7 @@ function renderPlan(){
   $("profForm").innerHTML = PROFS.map(p => `<label class="check"><input type="checkbox" data-prof="${p}" id="pf-${p}" ${S.skill[p]!=null?"checked":""}> ${p}</label>
     <input type="number" min="1" max="300" id="sk-${p}" data-skill="${p}" value="${S.skill[p] ?? ""}" aria-label="${p} skill" ${S.skill[p]==null?"disabled":""}>`).join("");
   const bf = buyFirstList().slice(0, 6);
-  $("buyFirst").innerHTML = bf.length ? `<ol class="list">` + bf.map(x => `<li><span class="name">${esc(x.name)}</span> <span class="small">${esc(x.r.prof)}</span>${canBuy(x)?"":` <span class="tag warn">needs ${x.r.rep}</span>`}<div class="small">${x.favor} Favor (${money(x.favorGold)}), ${money(x.profit)} a craft, about ${x.sold.perDay.toFixed(0)} sold a day, back in ${daysText(x.payDays)}</div></li>`).join("") + `</ol>`
+  $("buyFirst").innerHTML = bf.length ? `<ol class="list">` + bf.map(x => `<li><span class="name">${esc(x.name)}</span>${bisTag(x)} <span class="small">${esc(x.r.prof)}</span>${canBuy(x)?"":` <span class="tag warn">needs ${x.r.rep}</span>`}<div class="small">${x.favor} Favor (${money(x.favorGold)}), ${money(x.profit)} a craft, about ${x.sold.perDay.toFixed(0)} sold a day, back in ${daysText(x.payDays)}</div></li>`).join("") + `</ol>`
     : `<p class="small">Nothing to rank yet: tick your professions, or wait for the next price snapshot so sales can be estimated.</p>`;
   const tg = RC.filter(x => S.targets[x.key]);
   $("targets").innerHTML = tg.length ? `<ul class="list" style="list-style:none;padding:0">` + tg.map(x => `<li class="check"><input type="checkbox" id="own-${esc(x.key)}" data-own="${esc(x.key)}" ${S.owned[x.key]?"checked":""}><label for="own-${esc(x.key)}"><span class="name">${esc(x.name)}</span> <span class="small">${x.favor} Favor${x.r.rep?", "+x.r.rep:""}</span></label><button class="icon" type="button" data-target="${esc(x.key)}" aria-label="Remove ${esc(x.name)} from targets" title="Remove">×</button></li>`).join("") + `</ul>`
@@ -368,8 +372,27 @@ function renderRules(){
       <li>The Legacy perks Performance Bonus (up to 15% chance of double Favor) and Diplomat (up to 10% more reputation), reported by guides.</li>
       <li>Blue and Elite sealed crates exist in the game files; nobody has reported one.</li></ul></div>
   </div>
+  ${bisCard()}
   <div class="card"><h2>Sources</h2>
     <p class="small">Recipe reagents, items and prices: Blizzard's game data and auction APIs. Favor prices, standing requirements and crate bundles: <a href="https://metammo.com/wow-forever/merchants-favor">metammo.com</a> (checked against client build 1.60.1.71427 on 17 December 2026), <a href="https://www.wow-professions.com/forever/merchants-favor-durotar-supply-azeroth-commerce">wow-professions.com</a>, <a href="https://timesaver.gg/tools/wow-forever/merchants-favor/waylaid-crates">timesaver.gg</a>, <a href="https://talentsforever.com/waylaid-crates">talentsforever.com</a> and <a href="https://foreverchanges.pro/merchants-favor">foreverchanges.pro</a>. The first four agree on every payout and requirement; foreverchanges.pro says recipes need no reputation, which the others contradict. Static data built ${esc(ST.built)}.</p></div>`;
+}
+
+function bisCard(){
+  if (!BIS.checked) return "";
+  const names = t => RC.filter(x => x.bis && x.bis.tier === t).map(x => esc(x.name)).join(", ");
+  return `<div class="cols">
+    <div class="card"><h2>Raid consumables</h2>
+      <p class="small">Tags on the Recipes tab show what the Wowhead and Icy Veins spec guides tell raiders to bring. Hover a tag, or open the row, for who uses it. Pick "raid consumables" under Show to see only these, or type a class in Find.</p>
+      <ul class="list"><li><span class="tag bis">BiS</span> A named pick in a spec's raid list: ${names("core")}.</li>
+      <li><span class="tag alt">situational</span> An alternative, or good on some fights only: ${names("alt")}.</li>
+      <li><span class="tag">leveling</span> Recommended while leveling: ${names("level")}.</li>
+      <li>A tag means raiders want the item. It does not mean the recipe pays: check Profit a craft and Sold a day beside it.</li>
+      <li>One flask, one elixir per kind of bonus, one food and one potion every two minutes. Only one +2% crit elixir counts, so Owl, Sages, Whale and Grizzly compete with each other and with Elixir of the Mongoose.</li></ul>
+      <p class="small">Both sites refuse automated readers, so their guides were read through search-engine summaries on ${esc(BIS.checked)}, not the pages themselves. Spot-check a spec you care about: ${BIS.sources.map(([t,u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(", ")}.</p></div>
+    <div class="card"><h2>Raid staples Favor does not sell</h2>
+      <p class="small">The guides' other first picks come from ordinary trainers, drops and vendors, so they are not on this page.</p>
+      <div class="tablewrap"><table><thead><tr><th>Who</th><th>Picks</th></tr></thead><tbody>${BIS.elsewhere.map(e => `<tr><td>${esc(e.role)}</td><td class="wrapc">${esc(e.picks)}</td></tr>`).join("")}</tbody></table></div></div>
+  </div>`;
 }
 
 /* ---------- wiring ---------- */
@@ -426,7 +449,7 @@ $("q").addEventListener("input", e => { search = e.target.value; renderRecipes()
 addEventListener("hashchange", route);
 addEventListener("claude:export", e => {
   e.detail.setRows("#crateTable", CR.map(r => ({Crate:r.name, Favor:r.favor, "Empty crate (g)":plain(r.crate), "Cheapest fill":r.best?`${r.best.qty} x ${r.best.name}`:"", "Fill cost (g)":plain(r.best&&r.best.cost), "Per Favor (g)":plain(r.perFavor)})));
-  e.detail.setRows("#recipeTable", RC.map(x => ({Recipe:x.name, Profession:x.r.prof, Skill:x.skill, Standing:x.r.rep||"none", Favor:x.favor, "Materials (g)":plain(x.mats), "Sells for (g)":plain(x.price), "Profit a craft (g)":plain(x.profit), "Sold a day":x.sold?x.sold.perDay.toFixed(1):"", Listed:x.listed, Type:x.kind})));
+  e.detail.setRows("#recipeTable", RC.map(x => ({Recipe:x.name, Profession:x.r.prof, Skill:x.skill, Standing:x.r.rep||"none", Favor:x.favor, "Materials (g)":plain(x.mats), "Sells for (g)":plain(x.price), "Profit a craft (g)":plain(x.profit), "Sold a day":x.sold?x.sold.perDay.toFixed(1):"", Listed:x.listed, Type:x.kind, "Raid use":x.bis?BIS_TAG[x.bis.tier][1]:"", "Used by":x.bis?x.bis.who:""})));
 });
 
 async function start(seed){
@@ -437,6 +460,8 @@ async function start(seed){
     const [a, b] = await Promise.all([fetch("data/static.json"), fetch("data/market.json")]);
     if (!a.ok || !b.ok) throw new Error("data files missing");
     ST = await a.json(); MK = await b.json();
+    /* optional: the raid-consumable flags. The page works without them. */
+    try { const c = await fetch("data/bis.json"); if (c.ok){ const d = await c.json(); if (d && d.items) BIS = d; } } catch(e){}
   } catch(err){
     $("fresh").textContent = "Could not load the price files. Republish the page with data/static.json and data/market.json.";
     $("dot").classList.add("old"); return;

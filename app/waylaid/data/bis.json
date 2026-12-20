@@ -1,0 +1,62 @@
+{
+  "checked": "2026-12-20",
+  "note": "Curated by hand from the Wowhead and Icy Veins WoW: Forever enchants-and-consumables guides for each spec, plus Wowhead's raid consumables overview. Both sites refuse automated readers, so the guide text was read through search-engine summaries of those pages, not the pages themselves. Keys are output item ids. tier: core = a named pick in a spec's raid list, alt = situational or a listed alternative, level = a leveling pick.",
+  "items": {
+    "250337": {"tier": "core", "who": "Caster DPS and healers: Shadow Priest, Warlock (all specs), Arcane and Frost Mage, Balance Druid, Elemental Shaman, Holy Paladin, Restoration Druid and Shaman",
+      "note": "Only one +2% crit elixir counts at a time (Owl, Sages, Whale, Grizzly, Mongoose), so players buy the one whose second stat suits them."},
+    "250338": {"tier": "core", "who": "Healers and Spirit casters: Restoration Druid, Restoration Shaman, Discipline and Holy Priest, Holy Paladin, Fire, Frost and Arcane Mage",
+      "note": "Same effect as Elixir of the Whale. Raiders buy whichever is cheaper, so the two compete on price."},
+    "250348": {"tier": "core", "who": "Healers and Spirit casters: Restoration Druid, Restoration Shaman, Discipline and Holy Priest, Holy Paladin, Fire, Frost and Arcane Mage",
+      "note": "Same effect as Elixir of Sages. Raiders buy whichever is cheaper, so the two compete on price."},
+    "250351": {"tier": "core", "who": "Arms and Protection Warrior; the cheaper stand-in for Elixir of the Mongoose on Retribution and Protection Paladin, Enhancement Shaman and Subtlety Rogue",
+      "note": "Shares the +2% crit slot with Elixir of the Mongoose, which most melee guides rank first."},
+    "250329": {"tier": "core", "who": "Every tank (Protection Warrior, Protection Paladin, bear Druid); also taken for safety by Combat Rogue, Fury Warrior, cat Druid, Retribution Paladin and Hunter",
+      "note": "Does not stack with Elixir of Greater Fortitude."},
+    "250343": {"tier": "core", "who": "Balance Druid, Elemental Shaman, Enhancement Shaman",
+      "note": "Used alongside Greater Arcane Elixir. Only nature damage benefits, so nobody else buys it."},
+    "250333": {"tier": "core", "who": "Every healer: Holy Priest, Holy Paladin, Restoration Shaman, Restoration Druid",
+      "note": "Wowhead calls it the only elixir that adds healing directly."},
+    "250341": {"tier": "core", "who": "Healers (Restoration Druid, Restoration Shaman, Holy Priest, Holy Paladin), Shadow Priest, Elemental Shaman, Affliction Warlock, Beast Mastery and Survival Hunter; optional for cat Druid",
+      "note": "The widest audience of any Favor elixir."},
+    "250937": {"tier": "core", "who": "The standard damage potion for casters: Warlock, Mage, Shadow Priest, Elemental Shaman, Balance Druid, Retribution Paladin",
+      "note": "Shares the 2-minute potion cooldown with Major Mana Potion, so mana-hungry fights use fewer."},
+    "250943": {"tier": "core", "who": "Damage potion for Rogue (all specs) and Hunter",
+      "note": "Warriors and cat Druids use Mighty Rage Potion instead."},
+    "249876": {"tier": "core", "who": "Spirit food for healers: Icy Veins' best food for Holy Priest, Wowhead's best Spirit food for Restoration Druid, an alternative for Discipline Priest",
+      "note": "Restoration Shaman and Holy Paladin are pointed to Sage's Tea instead."},
+    "252487": {"tier": "core", "who": "Caster armor kit for chest, hands and feet, and the cheap option for legs: Destruction and Affliction Warlock, Frost Mage, Balance and Restoration Druid",
+      "note": "A permanent item enhancement, not a consumable: each player buys a few, once per piece of gear."},
+
+    "250335": {"tier": "alt", "who": "Health elixir for tanks who skip Elixir of the Phalanx; optional safety for Warlock and Frost Mage",
+      "note": "Does not stack with Elixir of the Phalanx, which gives the same health plus armor."},
+    "250350": {"tier": "alt", "who": "On Icy Veins' Beast Mastery, Survival and Marksmanship Hunter lists, behind Elixir of the Mongoose", "note": ""},
+    "250328": {"tier": "alt", "who": "Agility and Intellect elixir in the same slot as Elixir of the Mongoose",
+      "note": "No spec guide names it a first pick."},
+    "250347": {"tier": "alt", "who": "Listed for Restoration Druid and Restoration Shaman",
+      "note": "Does not stack with a Priest's Divine Spirit, so raids with that buff skip it."},
+    "250336": {"tier": "alt", "who": "Listed for Restoration Druid and Restoration Shaman",
+      "note": "Shares a slot with Greater Mageblood Elixir, which the guides prefer."},
+    "250949": {"tier": "alt", "who": "Healers on short fights or burst windows when mana is not the limit: Holy Priest, Restoration Shaman",
+      "note": "Major Mana Potion is the default. Wowhead advises Restoration Druids against it."},
+    "250954": {"tier": "alt", "who": "Casters, against Elementals only",
+      "note": "Useless on any other kind of enemy."},
+    "250951": {"tier": "alt", "who": "Area damage on trash pulls: Fury and Arms Warrior lists; situational for Affliction Warlock",
+      "note": "Shares the 2-minute potion cooldown."},
+    "250953": {"tier": "alt", "who": "Area damage on trash pulls: Fury and Arms Warrior and bear Druid lists",
+      "note": "Shares the 2-minute potion cooldown."},
+
+    "250340": {"tier": "level", "who": "Leveling pick for Mage and Warlock at levels 25 to 39 (Wowhead leveling tables)", "note": ""},
+    "250342": {"tier": "level", "who": "Leveling pick for Mage at levels 20 to 39 (Wowhead leveling tables)", "note": ""}
+  },
+  "elsewhere": [
+    {"role": "Rogue, Hunter, cat Druid", "picks": "Elixir of the Mongoose, Juju Power, Swiftstrike Steak (the Agility raid food), Thistle Tea for Rogues"},
+    {"role": "Warrior", "picks": "Elixir of the Mongoose, Juju Power, Mighty Rage Potion, Smoked Desert Dumplings, Flask of the Titans for tanks"},
+    {"role": "Caster DPS", "picks": "Flask of Supreme Power, Greater Arcane Elixir, Baked Salmon or Lobster Stew, Wizard Oil, Major Mana Potion"},
+    {"role": "Healers", "picks": "Flask of Distilled Wisdom, Major Mana Potion, Sage's Tea"}
+  ],
+  "sources": [
+    ["Wowhead: raid consumables overview", "https://www.wowhead.com/forever/guide/consumables-elixirs-stacking-overview-guide"],
+    ["Wowhead: spec guides (Combat Rogue shown)", "https://www.wowhead.com/forever/guide/classes/rogue/combat/enchants-consumables-pve-dps"],
+    ["Icy Veins: spec guides (Combat Rogue shown)", "https://www.icy-veins.com/wow-forever/combat-rogue-melee-dps-pve-consumables-consumables"]
+  ]
+}
