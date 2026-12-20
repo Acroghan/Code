@@ -5,6 +5,8 @@ Usage:
   python3 -I waylaid_snapshot.py OUT_DIR --prev-state STATE.json      routine run
   python3 -I waylaid_snapshot.py OUT_DIR --init --static static.json  first run, or after static.json changed
   (both --prev-state and --static: keep the sales history but take the item lists from static.json)
+  --page SAVED.html   also write OUT_DIR/index.html: the page as saved from the artifact, cut back to
+                      its own document in case a publishing tool wrapped it in an outer skeleton
 
 Writes OUT_DIR/market.json (what the page reads) and OUT_DIR/state.json (pass it back as --prev-state
 next time). Sales are estimated from auctions that leave the house before they could have expired.
@@ -85,8 +87,19 @@ def summarize(ls):
     return {"min": ls[0][0], "mkt": round(acc / taken), "qty": total, "n": len(ls), "lad": lad}
 
 
+def own_page(path):
+    """The page's own document, from its doctype to its closing tag, without any outer wrapper."""
+    s = open(path, encoding="utf-8").read()
+    a = s.find("<!DOCTYPE html>")
+    b = s.find("</html>", a)
+    if a < 0 or b < 0 or b - a < 20000 or "<title>Waylaid ledger</title>" not in s[a:b]:
+        sys.exit("the saved page does not look like the Waylaid ledger page; not writing anything")
+    return s[a:b + 7] + "\n"
+
+
 def main():
     out_dir = sys.argv[1]
+    page = own_page(opt("--page")) if opt("--page") else None
     house = int(opt("--house", 110))
     prev = json.load(open(opt("--prev-state"), encoding="utf-8")) if opt("--prev-state") else None
     static = json.load(open(opt("--static"), encoding="utf-8")) if opt("--static") else None
@@ -156,6 +169,9 @@ def main():
     runs = (runs + [{"t": t, "note": note}])[-40:]
 
     os.makedirs(out_dir, exist_ok=True)
+    if page:
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
     market = {"house": house, "t": t, "data_time": stamp, "items": items, "sales": sales, "px": px, "runs": runs}
     state = {"house": house, "t": t, "price_ids": sorted(price_ids), "sale_ids": sorted(sale_ids),

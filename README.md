@@ -78,8 +78,14 @@ Published page: https://claude.ai/artifact/Ya7Lts11cVVYSDvydr7BtM
 
 `state.json` comes from the published artifact (file `data/state.json`). Then republish
 `data/market.json` and `data/state.json` to the artifact; the page and `static.json` stay as they are.
-A scheduled task does this every six hours. Like the Prop Curves task, its prompt carries a copy of
-`scripts/waylaid_snapshot.py`; if the script changes here, update the task's prompt to match.
+A scheduled task does this every eight hours (00:24, 08:24 and 16:24 UTC). Like the Prop Curves task,
+its prompt carries a copy of `scripts/waylaid_snapshot.py`; if the script changes here, update the
+task's prompt to match. Keep the runs under 12 hours apart, or no sales get counted.
+
+The task's session can only publish data files together with the page, so it saves the page from the
+artifact, passes it through `--page` (which cuts away the outer skeleton that publishing tool adds, so
+skeletons cannot pile up) and sends it back unchanged. The page in this repository stays the source of
+truth: after editing it, republish `index.html` from here.
 
 The script needs `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`. In a cloud session whose
 environment holds the Blizzard credential for `oauth.battle.net`, any placeholder value works.
