@@ -133,7 +133,7 @@ function computeRecipes(){
     const payCrafts = profit > 0 && favorGold != null ? favorGold / profit : null;
     const perDayMine = profit > 0 && sold ? profit * sold.perDay / r.y * S.share / 100 : null;
     const payDays = perDayMine > 0 && favorGold != null ? favorGold / perDayMine : null;
-    const bis = (r.out && BIS.items[r.out]) || null;
+    const bis = (r.out ? BIS.items[r.out] : BIS.enchants && BIS.enchants[r.name]) || null;
     return {r, o, kind, bis, mats: ok ? mats : null, ml, price, profit, sold, favorGold, pool, payCrafts, payDays,
       listed: e ? e.qty : 0, sellers: e ? e.n : 0, key: rkey(r), name: r.name, favor: r.favor, skill: r.skill,
       repN: r.rep ? REP_AT[r.rep] : 0, soldN: sold ? sold.perDay : -1};
@@ -255,10 +255,11 @@ function recipeDetail(x){
   let h = `<div class="detailgrid"><div><h3>Reagents for ${r.y>1?r.y+" ":""}${esc(r.name)}</h3><ul>` +
     x.ml.map(m => `<li>${m.qty} × ${esc(nm(m.id))}: ${m.u ? `${money(m.u.c*m.qty)} <span class="small">(${money(m.u.c)} each, ${m.u.src})</span>` : '<span class="small">no price, not on the auction house</span>'}</li>`).join("") + `</ul></div>`;
   h += `<div><h3>What it makes</h3><ul>`;
-  if (x.kind === "ench") h += `<li>${esc(r.desc || "An enchant applied straight to a customer's item.")}</li><li>Cannot be listed. Income is whatever you charge on top of ${money(x.mats)} of materials.</li>`;
+  const bisLi = x.bis ? `<li><strong>${x.bis.tier==="core"?"Raid pick":x.bis.tier==="alt"?"Situational":"Leveling"}:</strong> ${esc(x.bis.who)}.${x.bis.note?" "+esc(x.bis.note):""}</li>` : "";
+  if (x.kind === "ench") h += `<li>${esc(r.desc || "An enchant applied straight to a customer's item.")}</li>${bisLi}<li>Cannot be listed. Income is whatever you charge on top of ${money(x.mats)} of materials.</li>`;
   else {
     if (x.o.effect) h += `<li>${esc(x.o.effect)}</li>`;
-    if (x.bis) h += `<li><strong>${x.bis.tier==="core"?"Raid pick":x.bis.tier==="alt"?"Situational":"Leveling"}:</strong> ${esc(x.bis.who)}.${x.bis.note?" "+esc(x.bis.note):""}</li>`;
+    h += bisLi;
     if (x.o.stats) h += `<li>${x.o.stats.map(esc).join(", ")}</li>`;
     if (x.kind === "self") h += `<li>Binds when picked up: only the crafter can use it.${x.o.req?` Requires level ${x.o.req}.`:""}</li>`;
     else {
@@ -379,14 +380,15 @@ function renderRules(){
 
 function bisCard(){
   if (!BIS.checked) return "";
-  const names = t => RC.filter(x => x.bis && x.bis.tier === t).map(x => esc(x.name)).join(", ");
+  const pick = (t, ench) => RC.filter(x => x.bis && x.bis.tier === t && (x.kind === "ench") === ench).map(x => esc(x.name.replace(/^Enchant /, ""))).join(", ");
+  const names = t => pick(t, false) + (pick(t, true) ? `. <strong>Enchants:</strong> ${pick(t, true)}` : "");
   return `<div class="cols">
-    <div class="card"><h2>Raid consumables</h2>
-      <p class="small">Tags on the Recipes tab show what the Wowhead and Icy Veins spec guides tell raiders to bring. Hover a tag, or open the row, for who uses it. Pick "raid consumables" under Show to see only these, or type a class in Find.</p>
+    <div class="card"><h2>Raid consumables and enchants</h2>
+      <p class="small">Tags on the Recipes tab show what the Wowhead and Icy Veins spec guides tell raiders to bring. Hover a tag, or open the row, for who uses it. Pick "raid picks" under Show to see only these, or type a class in Find.</p>
       <ul class="list"><li><span class="tag bis">BiS</span> A named pick in a spec's raid list: ${names("core")}.</li>
       <li><span class="tag alt">situational</span> An alternative, or good on some fights only: ${names("alt")}.</li>
       <li><span class="tag">leveling</span> Recommended while leveling: ${names("level")}.</li>
-      <li>A tag means raiders want the item. It does not mean the recipe pays: check Profit a craft and Sold a day beside it.</li>
+      <li>A tag means raiders want the item. It does not mean the recipe pays: check Profit a craft and Sold a day beside it. Enchants are sold as a service, so they have no auction price to check.</li>
       <li>One flask, one elixir per kind of bonus, one food and one potion every two minutes. Only one +2% crit elixir counts, so Owl, Sages, Whale and Grizzly compete with each other and with Elixir of the Mongoose.</li></ul>
       <p class="small">Both sites refuse automated readers, so their guides were read through search-engine summaries on ${esc(BIS.checked)}, not the pages themselves. Spot-check a spec you care about: ${BIS.sources.map(([t,u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(", ")}.</p></div>
     <div class="card"><h2>Raid staples Favor does not sell</h2>
